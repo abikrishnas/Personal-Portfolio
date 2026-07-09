@@ -13,7 +13,7 @@ export default function ProjectCard({ project, index = 0 }) {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: index * 0.07 }}
     >
       <Link
-        to={`/work/${project.slug}`}
+        to={`/ui-ux/${project.slug}`}
         data-cursor="card"
         style={{ display: 'block', textDecoration: 'none' }}
         onMouseEnter={() => setHovered(true)}

@@ -161,7 +161,7 @@ export default function Home() {
           delay={0.3}
           style={{
             fontFamily: 'DM Serif Display, serif',
-            fontSize: 'clamp(3.25rem, 8vw, 7rem)',
+            fontSize: 'clamp(2rem, 8vw, 7rem)',
             lineHeight: 1.05,
             color: 'var(--c-primary)',
             marginBottom: '2rem',
@@ -175,16 +175,79 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75, duration: 0.5 }}
-          style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '480px', lineHeight: 1.7, transition: 'color 0.45s ease' }}
+          style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '480px', lineHeight: 1.7, transition: 'color 0.45s ease', marginBottom: '2.5rem' }}
         >
           I design and build products where every detail is considered and nothing is accidental.
         </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9, duration: 0.5 }}
+          style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem', zIndex: 10 }}
+        >
+          <Link
+            to="/contact"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              background: 'var(--c-pill-bg)',
+              color: 'var(--c-pill-fg)',
+              borderRadius: '999px',
+              padding: '0.875rem 2rem',
+              fontFamily: 'Inter, sans-serif',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+              transition: 'background 0.45s ease, color 0.45s ease, opacity 0.2s',
+            }}
+            onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
+            onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+          >
+            Get a Quote
+          </Link>
+          <a
+            href="/images/ABIKRISHNA S.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              background: 'transparent',
+              color: 'var(--c-primary)',
+              borderRadius: '999px',
+              padding: '0.875rem 2rem',
+              border: '1px solid var(--c-border)',
+              fontFamily: 'Inter, sans-serif',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+              transition: 'background 0.3s ease, border-color 0.3s ease, color 0.45s ease',
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+              e.currentTarget.style.borderColor = 'var(--c-primary)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = 'transparent';
+              e.currentTarget.style.borderColor = 'var(--c-border)';
+            }}
+          >
+            Download me
+          </a>
+        </motion.div>
 
         {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1 }}
+          className="hidden md:flex"
           style={{ position: 'absolute', bottom: '2.5rem', left: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}
         >
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', transition: 'color 0.45s ease' }}>
@@ -204,6 +267,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1 }}
+          className="hidden md:block"
           style={{ position: 'absolute', bottom: '2.5rem', right: '2.5rem', fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.08em', color: 'var(--c-muted)', transition: 'color 0.45s ease' }}
         >
           © 2021 · Thiruvananthapuram, IN
@@ -227,7 +291,7 @@ export default function Home() {
         <ScrollReveal delay={0.2}>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '2.5rem' }}>
             <Link
-              to="/work"
+              to="/ui-ux"
               style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-primary)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', transition: 'color 0.45s ease, gap 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.gap = '0.9rem'}
               onMouseLeave={e => e.currentTarget.style.gap = '0.5rem'}
@@ -351,7 +415,7 @@ export default function Home() {
             onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
             onMouseLeave={e => e.currentTarget.style.opacity = '1'}
           >
-            Get in touch
+            Get a Quote
           </Link>
         </ScrollReveal>
       </section>

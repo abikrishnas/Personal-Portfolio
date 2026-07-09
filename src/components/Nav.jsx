@@ -4,22 +4,25 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
 const navLinks = [
-  { to: '/work',    label: 'Work'    },
+  { to: '/ui-ux',   label: 'UI/UX'   },
+  { to: '/designs', label: 'Designs' },
   { to: '/about',   label: 'About'   },
   { to: '/contact', label: 'Contact' },
 ];
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const { theme } = useTheme();
   const isLight = theme === 'light';
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
@@ -74,155 +77,148 @@ export default function Nav() {
           </Link>
 
           {/* ── CENTER PILL — desktop only ── */}
-          {!isMobile && (
-            <nav
-              style={{
-                position: 'absolute',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                pointerEvents: 'auto',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.125rem',
-                background: 'rgba(16, 15, 12, 0.45)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                borderRadius: '999px',
-                padding: '0.375rem',
-                border: '1px solid rgba(255,255,255,0.08)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
-              }}
-            >
-              {navLinks.map(({ to, label }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  style={{ textDecoration: 'none', position: 'relative' }}
-                >
-                  {({ isActive }) => (
-                    <span style={{ position: 'relative', display: 'block', borderRadius: '999px', overflow: 'hidden' }}>
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-active"
-                          style={{
-                            position: 'absolute',
-                            inset: 0,
-                            borderRadius: '999px',
-                            background: 'rgba(240,236,228,0.1)',
-                          }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                        />
-                      )}
-                      <span
+          <nav
+            className="hidden md:flex"
+            style={{
+              position: 'absolute',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              pointerEvents: 'auto',
+              alignItems: 'center',
+              gap: '0.125rem',
+              background: 'rgba(16, 15, 12, 0.45)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              borderRadius: '999px',
+              padding: '0.375rem',
+              border: '1px solid rgba(255,255,255,0.08)',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
+            }}
+          >
+            {navLinks.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                style={{ textDecoration: 'none', position: 'relative' }}
+              >
+                {({ isActive }) => (
+                  <span style={{ position: 'relative', display: 'block', borderRadius: '999px', overflow: 'hidden' }}>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
                         style={{
-                          display: 'block',
-                          position: 'relative',
-                          zIndex: 1,
-                          padding: '0.5625rem 1.25rem',
-                          fontFamily: 'Inter, sans-serif',
-                          fontSize: '0.875rem',
-                          fontWeight: 400,
-                          letterSpacing: '0.005em',
-                          color: isActive
-                            ? 'rgba(240,236,228,0.95)'
-                            : 'rgba(240,236,228,0.42)',
-                          transition: 'color 0.18s ease',
-                          whiteSpace: 'nowrap',
+                          position: 'absolute',
+                          inset: 0,
+                          borderRadius: '999px',
+                          background: 'rgba(240,236,228,0.1)',
                         }}
-                        onMouseEnter={e => {
-                          if (!isActive) e.currentTarget.style.color = 'rgba(240,236,228,0.72)';
-                        }}
-                        onMouseLeave={e => {
-                          if (!isActive) e.currentTarget.style.color = 'rgba(240,236,228,0.42)';
-                        }}
-                      >
-                        {label}
-                      </span>
+                        transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                      />
+                    )}
+                    <span
+                      style={{
+                        display: 'block',
+                        position: 'relative',
+                        zIndex: 1,
+                        padding: '0.5625rem 1.25rem',
+                        fontFamily: 'Inter, sans-serif',
+                        fontSize: '0.875rem',
+                        fontWeight: 400,
+                        letterSpacing: '0.005em',
+                        color: isActive
+                          ? 'rgba(240,236,228,0.95)'
+                          : 'rgba(240,236,228,0.42)',
+                        transition: 'color 0.18s ease',
+                        whiteSpace: 'nowrap',
+                      }}
+                      onMouseEnter={e => {
+                        if (!isActive) e.currentTarget.style.color = 'rgba(240,236,228,0.72)';
+                      }}
+                      onMouseLeave={e => {
+                        if (!isActive) e.currentTarget.style.color = 'rgba(240,236,228,0.42)';
+                      }}
+                    >
+                      {label}
                     </span>
-                  )}
-                </NavLink>
-              ))}
-            </nav>
-          )}
+                  </span>
+                )}
+              </NavLink>
+            ))}
+          </nav>
 
           {/* ── RIGHT SIDE ── */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', pointerEvents: 'auto' }}>
-            {!isMobile && (
-              <a
-                href="/images/ABIKRISHNA S.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  borderRadius: '999px',
-                  padding: '0.625rem 1.25rem',
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '0.775rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textDecoration: 'none',
-                  textTransform: 'uppercase',
-                  background: 'rgba(16, 15, 12, 0.45)',
-                  color: 'rgba(240,236,228,0.85)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
-                  transition: 'opacity 0.2s',
-                }}
-                onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
-                onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-              >
-                Download ME
-              </a>
-            )}
+            <Link
+              to="/contact"
+              className="hidden md:inline-flex"
+              style={{
+                alignItems: 'center',
+                borderRadius: '999px',
+                padding: '0.625rem 1.25rem',
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '0.775rem',
+                fontWeight: 600,
+                letterSpacing: '0.06em',
+                textDecoration: 'none',
+                textTransform: 'uppercase',
+                background: 'rgba(16, 15, 12, 0.45)',
+                color: 'rgba(240,236,228,0.85)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
+                transition: 'opacity 0.2s',
+              }}
+              onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
+              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            >
+              Get a Quote
+            </Link>
 
             {/* Hamburger — mobile */}
-            {isMobile && (
-              <button
-                onClick={() => setMenuOpen(v => !v)}
-                aria-label="Toggle menu"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                  gap: '5px',
-                  width: '44px', height: '44px',
-                  alignItems: 'center',
-                  background: 'rgba(16, 15, 12, 0.45)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '999px',
-                  boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-                }}
-              >
-                {[0, 1, 2].map(i => (
-                  <motion.span
-                    key={i}
-                    animate={
-                      i === 0 ? { rotate: menuOpen ? 45  : 0, y: menuOpen ? 6  : 0 }
-                    : i === 1 ? { opacity: menuOpen ? 0  : 1                        }
-                    :            { rotate: menuOpen ? -45 : 0, y: menuOpen ? -6 : 0 }
-                    }
-                    style={{ display: 'block', width: '18px', height: '1px', background: '#f0ece4', transformOrigin: 'center' }}
-                  />
-                ))}
-              </button>
-            )}
+            <button
+              onClick={() => setMenuOpen(v => !v)}
+              aria-label="Toggle menu"
+              className="flex md:hidden"
+              style={{
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: '5px',
+                width: '44px', height: '44px',
+                alignItems: 'center',
+                background: 'rgba(16, 15, 12, 0.45)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: '999px',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+              }}
+            >
+              {[0, 1, 2].map(i => (
+                <motion.span
+                  key={i}
+                  animate={
+                    i === 0 ? { rotate: menuOpen ? 45  : 0, y: menuOpen ? 6  : 0 }
+                  : i === 1 ? { opacity: menuOpen ? 0  : 1                        }
+                  :            { rotate: menuOpen ? -45 : 0, y: menuOpen ? -6 : 0 }
+                  }
+                  style={{ display: 'block', width: '18px', height: '1px', background: '#f0ece4', transformOrigin: 'center' }}
+                />
+              ))}
+            </button>
           </div>
         </div>
       </header>
 
       {/* ── MOBILE MENU OVERLAY ── */}
       <AnimatePresence>
-        {menuOpen && isMobile && (
+        {menuOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
+            className="md:hidden"
             style={{
               position: 'fixed', inset: 0, zIndex: 40,
               background: 'rgba(12,12,12,0.97)',
@@ -266,10 +262,8 @@ export default function Nav() {
               transition={{ delay: 0.32 }}
               style={{ marginTop: '2.5rem' }}
             >
-              <a
-                href="/images/ABIKRISHNA S.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/contact"
                 onClick={() => setMenuOpen(false)}
                 style={{
                   display: 'inline-flex', alignItems: 'center',
@@ -284,8 +278,8 @@ export default function Nav() {
                   border: '1px solid rgba(240,236,228,0.08)',
                 }}
               >
-                Download ME
-              </a>
+                Get a Quote
+              </Link>
             </motion.div>
           </motion.div>
         )}

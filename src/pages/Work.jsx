@@ -27,11 +27,11 @@ export default function Work() {
         {/* ── PAGE HEADER ── */}
         <div className="hero-spacing" style={{ borderBottom: '1px solid var(--c-border)' }}>
           <ScrollAnimatedHeading
-            text={['Selected Work']}
+            text={['UI/UX']}
             tag="h1"
             style={{
               fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(3rem, 7vw, 6rem)',
+              fontSize: 'clamp(2.25rem, 7vw, 6rem)',
               color: 'var(--c-primary)',
               lineHeight: 1.05,
               marginBottom: '1.75rem',
@@ -124,7 +124,7 @@ export default function Work() {
               textDecoration: 'none',
             }}
           >
-            Get in touch
+            Get a Quote
           </Link>
         </ScrollReveal>
       </div>
@@ -137,7 +137,7 @@ function WorkCard({ project }) {
 
   return (
     <Link
-      to={`/work/${project.slug}`}
+      to={`/ui-ux/${project.slug}`}
       data-cursor="card"
       style={{ display: 'block', textDecoration: 'none' }}
       onMouseEnter={() => setHovered(true)}

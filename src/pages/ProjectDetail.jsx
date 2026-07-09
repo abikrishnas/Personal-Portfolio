@@ -25,7 +25,7 @@ export default function ProjectDetail() {
     setTheme('dark');
   }, [slug, setTheme]);
 
-  if (!project) return <Navigate to="/work" replace />;
+  if (!project) return <Navigate to="/ui-ux" replace />;
 
   return (
     <PageTransition>
@@ -44,105 +44,107 @@ export default function ProjectDetail() {
         {/* Project title overlay */}
         <div style={{ position: 'absolute', bottom: '4rem', left: 0, right: 0 }}>
           <div className="px-5 md:px-10" style={{ maxWidth: '1280px', margin: '0 auto' }}>
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(240,236,228,0.6)', marginBottom: '0.75rem' }}
-            >
-              {project.category}
-            </motion.p>
-            <div style={{ display: 'flex', width: '100%' }}>
-              <motion.h1
-                initial={{ opacity: 0, y: 15 }}
+            <div className="project-hero-overlay-card">
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 5vw, 4rem)', color: '#f0ece4', lineHeight: 1.1 }}
+                transition={{ delay: 0.4, duration: 0.5 }}
+                style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(240,236,228,0.6)', marginBottom: '0.75rem' }}
               >
-                {project.title}
-              </motion.h1>
-            </div>
+                {project.category}
+              </motion.p>
+              <div style={{ display: 'flex', width: '100%' }}>
+                <motion.h1
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 5vw, 4rem)', color: '#f0ece4', lineHeight: 1.1 }}
+                >
+                  {project.title}
+                </motion.h1>
+              </div>
 
-            {/* Engagement, Year, Services Strip & Figma CTA */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem', marginTop: '2rem', width: '100%' }}>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                style={{
-                  display: 'flex',
-                  gap: '3rem',
-                  flexWrap: 'wrap',
-                }}
-              >
-                {[
-                  { label: 'Engagement', value: project.Engagement || project.location },
-                  { label: 'Year', value: project.year },
-                  { label: 'Services', value: project.services },
-                ].map(({ label, value }) => (
-                  <div key={label}>
-                    <p style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontSize: '0.625rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: 'rgba(240, 236, 228, 0.45)',
-                      marginBottom: '0.35rem',
-                    }}>
-                      {label}
-                    </p>
-                    <p style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontSize: '0.875rem',
-                      fontWeight: 400,
-                      color: '#f0ece4',
-                    }}>
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </motion.div>
+              {/* Engagement, Year, Services Strip & Figma CTA */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem', marginTop: '2rem', width: '100%' }}>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6, duration: 0.6 }}
+                  style={{
+                    display: 'flex',
+                    gap: '3rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  {[
+                    { label: 'Engagement', value: project.Engagement || project.location },
+                    { label: 'Year', value: project.year },
+                    { label: 'Services', value: project.services },
+                  ].map(({ label, value }) => (
+                    <div key={label}>
+                      <p style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontSize: '0.625rem',
+                        fontWeight: 600,
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(240, 236, 228, 0.45)',
+                        marginBottom: '0.35rem',
+                      }}>
+                        {label}
+                      </p>
+                      <p style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontSize: '0.875rem',
+                        fontWeight: 400,
+                        color: '#f0ece4',
+                      }}>
+                        {value}
+                      </p>
+                    </div>
+                  ))}
+                </motion.div>
 
-              <motion.a
-                href={project.figmaUrl || "https://www.figma.com"}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.65, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#f0ece4',
-                  borderRadius: '999px',
-                  padding: '0.95rem 2rem',
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '0.8rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  textDecoration: 'none',
-                  transition: 'all 0.3s ease',
-                  cursor: 'pointer',
-                  marginBottom: '0.5rem',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                <span>Figma Design File</span>
-              </motion.a>
+                <motion.a
+                  href={project.figmaUrl || "https://www.figma.com"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.65, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    backdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    color: '#f0ece4',
+                    borderRadius: '999px',
+                    padding: '0.95rem 2rem',
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '0.8rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease',
+                    cursor: 'pointer',
+                    marginBottom: '0.5rem',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  <span>Figma Design File</span>
+                </motion.a>
+              </div>
             </div>
           </div>
         </div>

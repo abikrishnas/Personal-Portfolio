@@ -136,7 +136,7 @@ export default function Contact() {
             tag="h1"
             style={{
               fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(3rem, 7vw, 6rem)',
+              fontSize: 'clamp(2.25rem, 7vw, 6rem)',
               color: '#f0ece4',
               lineHeight: 1.05,
               marginBottom: '1.5rem',

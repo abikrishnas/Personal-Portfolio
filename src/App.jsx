@@ -10,6 +10,7 @@ import About from './pages/About';
 import Writing from './pages/Writing';
 import ArticleDetail from './pages/ArticleDetail';
 import Contact from './pages/Contact';
+import Posters from './pages/Posters';
 
 export default function App() {
   const location = useLocation();
@@ -21,8 +22,9 @@ export default function App() {
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/work/:slug" element={<ProjectDetail />} />
+            <Route path="/ui-ux" element={<Work />} />
+            <Route path="/ui-ux/:slug" element={<ProjectDetail />} />
+            <Route path="/designs" element={<Posters />} />
             <Route path="/about" element={<About />} />
             <Route path="/writing" element={<Writing />} />
             <Route path="/writing/:slug" element={<ArticleDetail />} />

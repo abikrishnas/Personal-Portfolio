@@ -139,7 +139,7 @@ export default function About() {
             tag="h1"
             style={{
               fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(3rem, 7vw, 6rem)',
+              fontSize: 'clamp(2.25rem, 7vw, 6rem)',
               color: 'var(--c-primary)',
               lineHeight: 1.05,
             }}
@@ -274,7 +274,7 @@ export default function About() {
               marginTop: '1.5rem',
             }}
           >
-            Get in touch
+            Get a Quote
           </Link>
         </ScrollReveal>
       </div>

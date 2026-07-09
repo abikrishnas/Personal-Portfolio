@@ -14,7 +14,7 @@ export default function Layout({ children }) {
     // Disable transitions during route changes to prevent background color blending
     document.body.classList.add('no-transition');
 
-    if (pathname === '/work') {
+    if (pathname === '/ui-ux') {
       setTheme('light');
     } else if (
       pathname !== '/' && 
