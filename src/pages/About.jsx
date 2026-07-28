@@ -210,7 +210,7 @@ export default function About() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
                 {[
                   { label: 'Based in', value: 'Trivandrum, IN' },
-                  { label: 'Experience', value: 'UI/UX Designer' },
+                  { label: 'Experience', value: '1+ Professional Experience' },
                   { label: 'Available for', value: 'Freelance & Full-time' },
                 ].map(({ label, value }) => (
                   <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBlock: '1rem', borderBottom: '1px solid var(--c-border)' }}>

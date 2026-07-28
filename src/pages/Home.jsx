@@ -343,7 +343,7 @@ export default function Home() {
           <ScrollReveal delay={0.1}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0', paddingTop: '4rem' }}>
               {[
-                { label: 'Experience', value: '3+ Years of Internship, Freelancing & Professional Work' },
+                { label: 'Experience', value: '1+ Professional Experience' },
                 { label: 'Projects', value: '60+ Delivered' },
                 { label: 'Based in', value: 'Thiruvananthapuram, IN' },
                 { label: 'Currently', value: 'Available for oppurtunities' },
