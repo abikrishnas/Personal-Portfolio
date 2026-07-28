@@ -14,52 +14,60 @@ export default function ArticleDetail() {
 
   return (
     <PageTransition>
-      {/* ── HERO ── */}
-      <div style={{ maxWidth: '860px', margin: '0 auto', padding: '10rem 2.5rem 5rem' }}>
-        {/* Title */}
-        <div style={{ marginBottom: '2rem' }}>
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
+      {/* ── HERO header ── */}
+      <div style={{ padding: '10rem 10vw 3rem' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+          {/* Title */}
+          <div style={{ marginBottom: '2rem' }}>
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+              style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#f0ece4', lineHeight: 1.15 }}
+            >
+              {article.title}
+            </motion.h1>
+          </div>
+
+          {/* Meta */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#f0ece4', lineHeight: 1.15 }}
+            transition={{ delay: 0.5, duration: 0.4 }}
+            style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}
           >
-            {article.title}
-          </motion.h1>
+            {[article.date, article.category, article.readTime].map((m, i) => (
+              <p key={i} style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', color: '#8a8680', letterSpacing: '0.04em' }}>{m}</p>
+            ))}
+          </motion.div>
         </div>
+      </div>
 
-        {/* Meta */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.4 }}
-          style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '4rem' }}
-        >
-          {[article.date, article.category, article.readTime].map((m, i) => (
-            <p key={i} style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', color: '#8a8680', letterSpacing: '0.04em' }}>{m}</p>
-          ))}
-        </motion.div>
-
-        {/* Featured image */}
-        {article.image && (
-          <ScrollReveal>
-            <div style={{ marginBottom: '4rem', borderRadius: '2px', overflow: 'hidden' }}>
+      {/* ── FEATURED IMAGE ── */}
+      {article.image && (
+        <ScrollReveal>
+          <div style={{ padding: '1rem 10vw 3rem' }}>
+            <div style={{ maxWidth: '960px', margin: '0 auto', borderRadius: '6px', overflow: 'hidden' }}>
               <img
                 src={article.image}
                 alt={article.title}
-                style={{ width: '100%', height: 'auto', maxHeight: '480px', objectFit: 'cover', display: 'block' }}
+                style={{ width: '100%', height: 'auto', maxHeight: '550px', objectFit: 'cover', display: 'block' }}
               />
             </div>
-          </ScrollReveal>
-        )}
-
-        {/* Body */}
-        <ScrollReveal delay={0.1}>
-          <article
-            className="prose-article"
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
+          </div>
         </ScrollReveal>
+      )}
+
+      {/* ── BODY ── */}
+      <div style={{ padding: '0 10vw 5rem' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+          <ScrollReveal delay={0.1}>
+            <article
+              className="prose-article"
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+          </ScrollReveal>
+        </div>
       </div>
 
       {/* ── NEXT ARTICLE ── */}

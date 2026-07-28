@@ -4,10 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
 const navLinks = [
-  { to: '/ui-ux',   label: 'UI/UX'   },
-  { to: '/designs', label: 'Designs' },
-  { to: '/about',   label: 'About'   },
-  { to: '/contact', label: 'Contact' },
+  { to: '/about',   label: 'About'      },
+  { to: '/ui-ux',   label: 'Solutions'  },
+  { to: '/designs', label: 'Designs'    },
+  { to: '/contact', label: 'Contact'    },
 ];
 
 export default function Nav() {
@@ -76,104 +76,60 @@ export default function Nav() {
             Abikrishna. S
           </Link>
 
-          {/* ── CENTER PILL — desktop only ── */}
-          <nav
-            className="hidden md:flex"
-            style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              pointerEvents: 'auto',
-              alignItems: 'center',
-              gap: '0.125rem',
-              background: 'rgba(16, 15, 12, 0.45)',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
-              borderRadius: '999px',
-              padding: '0.375rem',
-              border: '1px solid rgba(255,255,255,0.08)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
-            }}
-          >
-            {navLinks.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                style={{ textDecoration: 'none', position: 'relative' }}
-              >
-                {({ isActive }) => (
-                  <span style={{ position: 'relative', display: 'block', borderRadius: '999px', overflow: 'hidden' }}>
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active"
+          {/* ── RIGHT SIDE — desktop nav + mobile hamburger ── */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', pointerEvents: 'auto' }}>
+            {/* Desktop nav — right-aligned, minimal */}
+            <nav className="hidden md:flex" style={{ alignItems: 'center', gap: '1.75rem' }}>
+              {navLinks.map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  style={{ textDecoration: 'none', position: 'relative' }}
+                >
+                  {({ isActive }) => (
+                    <span style={{ position: 'relative', display: 'inline-block', paddingBottom: '2px' }}>
+                      <span
                         style={{
-                          position: 'absolute',
-                          inset: 0,
-                          borderRadius: '999px',
-                          background: 'rgba(240,236,228,0.1)',
+                          fontFamily: 'Inter, sans-serif',
+                          fontSize: '0.8125rem',
+                          fontWeight: 400,
+                          letterSpacing: '0.03em',
+                          color: isLight
+                            ? isActive ? '#0f0e0d' : 'rgba(15,14,13,0.4)'
+                            : isActive ? 'rgba(240,236,228,0.92)' : 'rgba(240,236,228,0.35)',
+                          transition: 'color 0.2s ease',
+                          whiteSpace: 'nowrap',
                         }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                      />
-                    )}
-                    <span
-                      style={{
-                        display: 'block',
-                        position: 'relative',
-                        zIndex: 1,
-                        padding: '0.5625rem 1.25rem',
-                        fontFamily: 'Inter, sans-serif',
-                        fontSize: '0.875rem',
-                        fontWeight: 400,
-                        letterSpacing: '0.005em',
-                        color: isActive
-                          ? 'rgba(240,236,228,0.95)'
-                          : 'rgba(240,236,228,0.42)',
-                        transition: 'color 0.18s ease',
-                        whiteSpace: 'nowrap',
-                      }}
-                      onMouseEnter={e => {
-                        if (!isActive) e.currentTarget.style.color = 'rgba(240,236,228,0.72)';
-                      }}
-                      onMouseLeave={e => {
-                        if (!isActive) e.currentTarget.style.color = 'rgba(240,236,228,0.42)';
-                      }}
-                    >
-                      {label}
+                        onMouseEnter={e => {
+                          if (!isActive) e.currentTarget.style.color = isLight ? 'rgba(15,14,13,0.75)' : 'rgba(240,236,228,0.65)';
+                        }}
+                        onMouseLeave={e => {
+                          if (!isActive) e.currentTarget.style.color = isLight ? 'rgba(15,14,13,0.4)' : 'rgba(240,236,228,0.35)';
+                        }}
+                      >
+                        {label}
+                      </span>
+                      {/* Active underline */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-underline"
+                          style={{
+                            position: 'absolute',
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            height: '1px',
+                            background: isLight ? '#0f0e0d' : 'rgba(240,236,228,0.7)',
+                            borderRadius: '1px',
+                          }}
+                          transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                        />
+                      )}
                     </span>
-                  </span>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-
-          {/* ── RIGHT SIDE ── */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', pointerEvents: 'auto' }}>
-            <Link
-              to="/contact"
-              className="hidden md:inline-flex"
-              style={{
-                alignItems: 'center',
-                borderRadius: '999px',
-                padding: '0.625rem 1.25rem',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.775rem',
-                fontWeight: 600,
-                letterSpacing: '0.06em',
-                textDecoration: 'none',
-                textTransform: 'uppercase',
-                background: 'rgba(16, 15, 12, 0.45)',
-                color: 'rgba(240,236,228,0.85)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)',
-                transition: 'opacity 0.2s',
-              }}
-              onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
-              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-            >
-              Get a Quote
-            </Link>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
 
             {/* Hamburger — mobile */}
             <button

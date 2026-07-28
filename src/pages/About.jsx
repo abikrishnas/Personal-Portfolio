@@ -7,49 +7,77 @@ import { ScrollAnimatedHeading } from '../components/AnimatedHeading';
 import MarqueeDivider from '../components/MarqueeDivider';
 import { useTheme } from '../context/ThemeContext';
 
-const skills = {
-  Services: [
-    { name: 'UI Design', detail: 'Figma-native, pixel-precise, component-driven UI for web and mobile products.' },
-    { name: 'UX Research', detail: 'User interviews, usability testing, journey mapping, and synthesis.' },
-    { name: 'Brand Identity', detail: 'Logo systems, typography, color, and brand guidelines that scale.' },
-    { name: 'Design Systems', detail: 'Token-based systems with Figma Variables, documented for engineering.' },
-    { name: 'Prototyping', detail: 'High-fidelity interactive prototypes for stakeholder alignment and testing.' },
-    { name: 'Visual Design', detail: 'Crafting clean, engaging, and aesthetically pleasing interfaces with a focus on typography, color, layout, and visual hierarchy to create memorable user experiences.' },
-    { name: 'Frontend Development', detail: 'Building responsive, interactive, and user-friendly web experiences using modern frameworks and clean, efficient code.' },
-  ],
-};
+const skillsList = [
+  { name: 'User Research & Usability Testing', detail: 'Planning and executing user interviews, usability tests, persona creation, and journey mapping to inform product decisions.' },
+  { name: 'User Flows & Journey Mapping', detail: 'Designing clear user flows, information architecture, and journey maps that reduce friction and improve accessibility.' },
+  { name: 'Mobile App Design', detail: 'Designing native iOS and Android mobile applications with pixel precision and smooth interactions.' },
+  { name: 'Web & Responsive Design', detail: 'Designing adaptive, scalable web layouts and landing pages with clear visual hierarchy.' },
+  { name: 'Wireframing & Prototyping', detail: 'Creating rapid low-fidelity concepts and interactive high-fidelity prototypes.' },
+  { name: 'Design Systems', detail: 'Building tokenized component libraries with Figma variables, documented for engineering.' },
+  { name: 'Dashboard Design', detail: 'Designing complex data visualisations and administrative user interfaces for clarity.' },
+];
 
 const experience = [
   {
     company: 'FOODO.AI',
-    role: 'Junior UX Designer',
-    years: '01/2026 – Present ',
+    role: 'Junior UI/UX Designer',
+    years: '01/2026 – 06/2026',
+    location: 'London area, United Kingdom (Work from Home)',
     desc: 'Contributed to creating user-friendly digital experiences through user research, wireframing, prototyping, and usability improvements, ensuring designs align with both user needs and business goals.',
   },
   {
     company: 'TiGRID Technologies',
     role: 'UI/UX Design Intern',
     years: '09/2025 – 01/2026',
+    location: 'TRIVANDRUM, TECHNOPARK',
     desc: 'Assisted in designing user-centered digital experiences by creating wireframes, prototypes, and intuitive interfaces while collaborating with teams to improve usability and user satisfaction.',
   },
   {
     company: 'µlearn Foundation',
-    role: 'Junior Associate, Design',
+    role: 'Junior Associate, Graphic Design',
     years: '12/2024 – 07/2025',
+    location: 'TRIVANDRUM, TECHNOPARK',
     desc: 'Contributed to design projects by creating visual assets, supporting branding initiatives, and collaborating with teams to deliver user-focused and impactful design solutions.',
   },
   {
     company: 'µlearn Foundation',
     role: 'UI/UX Intrest Group Lead',
     years: '08/2024 – 11/2024',
+    location: 'TRIVANDRUM, TECHNOPARK',
     desc: 'Led a community of aspiring designers by organizing learning sessions, mentoring members, facilitating design discussions, and promoting user-centered design practices through collaborative projects and activities.',
   },
   {
     company: 'µlearn Foundation',
-    role: 'Graphic Designer Intern',
+    role: 'Intern, Graphic Design',
     years: '06/2024 – 12/2024',
-    desc: 'Created visual designs for digital and print media, assisting in branding, social media creatives, marketing materials.',
+    location: 'TRIVANDRUM, TECHNOPARK',
+    desc: 'Created visual designs for digital and print media, assisting in branding, social media creatives, and marketing materials.',
   },
+];
+
+const education = [
+  {
+    degree: 'Bachelor of Technology / Computer Science and Engineering',
+    institution: 'St: Thomas Institute for Science and Technology',
+    years: '12/2021 – 05/2025',
+    location: 'TRIVANDRUM, INDIA',
+  },
+  {
+    degree: 'Higher Secondary School / Bio Maths',
+    institution: 'Technical Higher Secondary School',
+    years: '06/2018 – 03/2020',
+    location: 'TRIVANDRUM, INDIA',
+  },
+];
+
+const additionalActivities = [
+  'Design Mentor',
+  'Community Contributor',
+  'Workshop Facilitator',
+  'Managed Creative Teams',
+  'Achieved 5K+ Karma Points, µlearn Foundation',
+  'UX PORT 80 Coordinator',
+  'Built Personal Design Projects',
 ];
 
 function SkillAccordion({ skills: skillList }) {
@@ -163,12 +191,12 @@ export default function About() {
           <div>
             <ScrollReveal>
               <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.1875rem', color: 'var(--c-primary)', lineHeight: 1.8, marginBottom: '1.75rem', fontWeight: 400 }}>
-                I'm Abikrishna. S, a Digital Product Designer and Vibe Coder based in Thiruvananthapuram, India. I've spent the last 3+ years at the intersection of design and engineering, building products that feel as good as they function.
+                I enjoy solving problems through design by creating user-friendly experiences, meaningful visuals, and effective digital solutions. With experience in UI/UX design, I focus on understanding challenges, finding creative solutions, and delivering work that creates real impact.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.08}>
               <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', lineHeight: 1.8, marginBottom: '1.5rem' }}>
-                My approach is rooted in clarity. Before I open a design tool, I try to understand the problem completely. Good design decisions come from good questions, about users, about constraints, about what success actually looks like.
+                I’m always curious, open to new ideas, and driven to make every project better through thoughtful design, visual craft, and collaboration.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.14}>
@@ -181,8 +209,8 @@ export default function About() {
             <ScrollReveal delay={0.2}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
                 {[
-                  { label: 'Based in', value: 'Thiruvananthapuram, IN' },
-                  { label: 'Experience', value: '3+ Years' },
+                  { label: 'Based in', value: 'Trivandrum, IN' },
+                  { label: 'Experience', value: 'UI/UX Designer' },
                   { label: 'Available for', value: 'Freelance & Full-time' },
                 ].map(({ label, value }) => (
                   <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBlock: '1rem', borderBottom: '1px solid var(--c-border)' }}>
@@ -202,14 +230,9 @@ export default function About() {
               Skills & Tools
             </p>
           </ScrollReveal>
-          <div>
-            {Object.entries(skills).map(([group, list], gi) => (
-              <ScrollReveal key={group} delay={gi * 0.1}>
-                <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>{group}</p>
-                <SkillAccordion skills={list} />
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrollReveal delay={0.1}>
+            <SkillAccordion skills={skillsList} />
+          </ScrollReveal>
         </section>
 
         {/* ── EXPERIENCE ── */}
@@ -228,7 +251,7 @@ export default function About() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div>
                       <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)' }}>{exp.company}</p>
-                      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-muted)', marginTop: '0.2rem' }}>{exp.role}</p>
+                      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-muted)', marginTop: '0.2rem' }}>{exp.role} {exp.location ? `· ${exp.location}` : ''}</p>
                     </div>
                     <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums', paddingTop: '0.3rem' }}>{exp.years}</p>
                   </div>
@@ -237,6 +260,60 @@ export default function About() {
               </ScrollReveal>
             ))}
           </div>
+        </section>
+
+        {/* ── EDUCATION ── */}
+        <section className="section-spacing" style={{ borderTop: '1px solid var(--c-border)' }}>
+          <ScrollReveal>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3.5rem' }}>
+              Education
+            </p>
+          </ScrollReveal>
+          <div style={{ position: 'relative', paddingLeft: '2rem', borderLeft: '1px solid var(--c-border)' }}>
+            {education.map((edu, i) => (
+              <ScrollReveal key={i} delay={i * 0.1}>
+                <div style={{ marginBottom: '2.5rem', position: 'relative' }}>
+                  <div style={{ position: 'absolute', left: '-2.375rem', top: '0.4rem', width: '8px', height: '8px', borderRadius: '50%', background: 'var(--c-border)', border: '1px solid var(--c-muted)' }} />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div>
+                      <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.1875rem', color: 'var(--c-primary)' }}>{edu.degree}</p>
+                      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-muted)', marginTop: '0.2rem' }}>{edu.institution} · {edu.location}</p>
+                    </div>
+                    <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums', paddingTop: '0.3rem' }}>{edu.years}</p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ── ADDITIONAL ACTIVITIES ── */}
+        <section className="section-spacing" style={{ borderTop: '1px solid var(--c-border)' }}>
+          <ScrollReveal>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2.5rem' }}>
+              Additional Activities & Impact
+            </p>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              {additionalActivities.map((act, i) => (
+                <span
+                  key={i}
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '0.875rem',
+                    color: 'var(--c-primary)',
+                    background: 'var(--c-border)',
+                    padding: '0.5rem 1rem',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(240,236,228,0.1)',
+                  }}
+                >
+                  {act}
+                </span>
+              ))}
+            </div>
+          </ScrollReveal>
         </section>
       </div>
 

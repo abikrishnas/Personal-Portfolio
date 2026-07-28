@@ -206,6 +206,30 @@ export const projects = [
     ],
     featured: true,
   },
+  {
+    id: 11,
+    slug: 'Pulsetap',
+    figmaUrl: '',
+    title: 'Pulsetap',
+    category: 'Mobile & Hardware UX',
+    year: '2025',
+    Engagement: 'Freelance',
+    services: 'UI Design, UX Design, Prototyping',
+    description: 'Pulsetap is a smart alternative to traditional business cards, enabling seamless and professional networking with just a tap using NFC/digital contact sharing.',
+    challenge: 'Transforming traditional networking into an instantaneous, zero-friction digital experience on mobile devices.',
+    externalUrl: 'https://www.pulsetap.in/',
+    image: '/images/pulsetap.jpg',
+    images: ['/images/pulsetap.jpg'],
+    process: [
+      { step: '01', title: 'UX Design', desc: 'Mapped digital card creation, contact saving, and NFC exchange flows.' },
+      { step: '02', title: 'UI Design & Prototyping', desc: 'Created dark-themed, sleek mobile card interfaces and tap interactive prototypes.' },
+    ],
+    stats: [
+      { value: '1 Tap', label: 'Instant contact sharing' },
+      { value: '100%', label: 'Eco-friendly alternative to paper cards' },
+    ],
+    featured: true,
+  },
 ];
 
 export const getProjectBySlug = (slug) => projects.find(p => p.slug === slug);

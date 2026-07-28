@@ -27,7 +27,7 @@ export default function Work() {
         {/* ── PAGE HEADER ── */}
         <div className="hero-spacing" style={{ borderBottom: '1px solid var(--c-border)' }}>
           <ScrollAnimatedHeading
-            text={['UI/UX']}
+            text={['Solutions']}
             tag="h1"
             style={{
               fontFamily: 'DM Serif Display, serif',
