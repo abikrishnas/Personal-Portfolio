@@ -4,10 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
 const navLinks = [
-  { to: '/about',   label: 'About'      },
-  { to: '/ui-ux',   label: 'Solutions'  },
-  { to: '/designs', label: 'Designs'    },
-  { to: '/contact', label: 'Contact'    },
+  { to: '/',        label: 'Home'      },
+  { to: '/works',   label: 'Portfolio' },
+  { to: '/blog',    label: 'Blogs'     },
+  { to: '/contact', label: 'Contact'   },
 ];
 
 export default function Nav() {
