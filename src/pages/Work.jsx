@@ -9,7 +9,7 @@ import { posters } from '../data/posters';
 import { articles } from '../data/articles';
 import { useTheme } from '../context/ThemeContext';
 
-const FILTERS = ['All', 'Case Study', 'User Interfaces', 'Designs'];
+const FILTERS = ['All', 'Case Study', 'User Interfaces', 'Graphic Arts'];
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -22,7 +22,7 @@ export default function Work() {
 
   const caseStudyItems = articles.map(a => ({ ...a, itemType: 'Case Study' }));
   const uiItems = projects.map(p => ({ ...p, itemType: 'User Interfaces' }));
-  const posterItems = posters.map(p => ({ ...p, itemType: 'Designs' }));
+  const posterItems = posters.map(p => ({ ...p, itemType: 'Graphic Arts' }));
 
   const openLightbox = (posterObj) => {
     const idx = posters.findIndex(p => p.id === posterObj.id);
@@ -77,7 +77,7 @@ export default function Work() {
           />
           <ScrollReveal delay={0.15}>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '540px', lineHeight: 1.7, marginBottom: '2rem' }}>
-              A combined showcase of UX & design case studies, user interfaces, and graphic art & poster designs.
+              A combined showcase of UX & design case studies, user interfaces, and graphic arts.
             </p>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>
               {caseStudyItems.length + uiItems.length + posterItems.length} Total Works Featured
@@ -117,52 +117,40 @@ export default function Work() {
         {/* ── SECTIONS DISPLAY ── */}
         <div style={{ paddingBottom: '6rem' }}>
           
-          {/* 1. CASE STUDY FILTER ONLY (COMING SOON) */}
-          {activeFilter === 'Case Study' && (
-            <div style={{ marginBottom: '0' }}>
-              {/* Minimal Coming Soon Banner */}
-              <div
-                className="theme-surface theme-border"
+          {/* 1. CASE STUDY FILTER */}
+          {(activeFilter === 'All' || activeFilter === 'Case Study') && (
+            <div style={{ marginBottom: '5rem' }}>
+              <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem' }}>
+                <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
+                  Case Studies
+                </h2>
+                <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  {caseStudyItems.length} Featured Case Study
+                </span>
+              </div>
+              <motion.div
+                layout
                 style={{
-                  borderRadius: '8px',
-                  borderWidth: '1px',
-                  borderStyle: 'solid',
-                  borderColor: 'var(--c-border)',
-                  padding: '4rem 2rem',
-                  textAlign: 'center',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                  gap: '1.75rem',
                 }}
               >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-                  <span
-                    style={{
-                      width: '8px',
-                      height: '8px',
-                      borderRadius: '50%',
-                      background: '#DC2626',
-                      boxShadow: '0 0 10px rgba(220, 38, 38, 0.7)',
-                      display: 'inline-block',
-                    }}
-                  />
-                  <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>
-                    Case Studies
-                  </span>
-                </div>
-
-                <h3
-                  style={{
-                    fontFamily: 'DM Serif Display, serif',
-                    fontSize: 'clamp(2rem, 5vw, 3.25rem)',
-                    color: 'var(--c-primary)',
-                    marginBottom: '0.5rem',
-                  }}
-                >
-                  Coming Soon.
-                </h3>
-              </div>
+                <AnimatePresence mode="popLayout">
+                  {caseStudyItems.map((item, i) => (
+                    <motion.div
+                      key={`cs-${item.id}`}
+                      layout
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.94 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
+                    >
+                      <CaseStudyCard article={item} />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
             </div>
           )}
 
@@ -205,16 +193,16 @@ export default function Work() {
             </div>
           )}
 
-          {/* 3. DESIGNS */}
-          {(activeFilter === 'All' || activeFilter === 'Designs') && (
+          {/* 3. GRAPHIC ARTS */}
+          {(activeFilter === 'All' || activeFilter === 'Graphic Arts') && (
             <div>
               {activeFilter === 'All' && (
                 <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem' }}>
                   <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
-                    Designs
+                    Graphic Arts
                   </h2>
                   <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    {posterItems.length} Posters
+                    {posterItems.length} Graphic Arts
                   </span>
                 </div>
               )}
@@ -292,10 +280,12 @@ export default function Work() {
 {/* ── 1. CASE STUDY CARD COMPONENT (PROJECT NAME & SUB HEADING ONLY) ── */}
 function CaseStudyCard({ article }) {
   const [hovered, setHovered] = useState(false);
+  const isComing = article.isComingSoon || article.slug === 'releasing-soon';
+  const targetLink = article.link || (article.id === 1 ? '/case-study/silvalet' : `/writing/${article.slug}`);
 
   return (
     <Link
-      to={`/writing/${article.slug}`}
+      to={targetLink}
       data-cursor="card"
       style={{ display: 'block', textDecoration: 'none', height: '100%' }}
       onMouseEnter={() => setHovered(true)}
@@ -383,7 +373,7 @@ function CaseStudyCard({ article }) {
               letterSpacing: '0.03em',
             }}
           >
-            Read Case Study →
+            {isComing ? 'Releasing Soon →' : 'Read Case Study →'}
           </span>
         </div>
       </div>

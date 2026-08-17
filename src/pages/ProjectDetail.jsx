@@ -11,6 +11,12 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
 
+  const { setTheme } = useTheme();
+
+  useEffect(() => {
+    setTheme('dark');
+  }, [slug, setTheme]);
+
   const currentIndex = projects.findIndex(p => p.slug === slug);
   const nextProjects = [];
   if (currentIndex !== -1) {
@@ -18,12 +24,6 @@ export default function ProjectDetail() {
       nextProjects.push(projects[(currentIndex + i) % projects.length]);
     }
   }
-
-  const { setTheme } = useTheme();
-
-  useEffect(() => {
-    setTheme('dark');
-  }, [slug, setTheme]);
 
   if (!project) return <Navigate to="/ui-ux" replace />;
 

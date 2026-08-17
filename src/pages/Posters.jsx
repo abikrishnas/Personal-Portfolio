@@ -55,7 +55,7 @@ export default function Posters() {
         {/* ── PAGE HEADER ── */}
         <div className="hero-spacing" style={{ borderBottom: '1px solid var(--c-border)' }}>
           <ScrollAnimatedHeading
-            text={['Designs']}
+            text={['Graphic Arts']}
             tag="h1"
             style={{
               fontFamily: 'DM Serif Display, serif',
@@ -67,10 +67,10 @@ export default function Posters() {
           />
           <ScrollReveal delay={0.15}>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '550px', lineHeight: 1.7, marginBottom: '2rem' }}>
-              A curated space showcasing graphic art, typographic layouts, and visual experiments sized in 1080×1350 ratio.
+              A curated space showcasing graphic arts, typographic layouts, and visual experiments.
             </p>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>
-              {posters.length} Designs Featured
+              {posters.length} Graphic Arts Featured
             </p>
           </ScrollReveal>
         </div>

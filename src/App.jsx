@@ -11,6 +11,8 @@ import ArticleDetail from './pages/ArticleDetail';
 import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 
+import SilvaletCaseStudy from './pages/SilvaletCaseStudy';
+
 export default function App() {
   const location = useLocation();
 
@@ -24,6 +26,8 @@ export default function App() {
             <Route path="/works" element={<Work />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/ui-ux" element={<Navigate to="/works" replace />} />
+            <Route path="/case-study/silvalet" element={<SilvaletCaseStudy />} />
+            <Route path="/silvalet" element={<SilvaletCaseStudy />} />
             <Route path="/ui-ux/:slug" element={<ProjectDetail />} />
             <Route path="/designs" element={<Navigate to="/works" replace />} />
             <Route path="/about" element={<Navigate to="/" replace />} />
