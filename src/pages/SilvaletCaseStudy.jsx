@@ -137,28 +137,6 @@ export default function SilvaletCaseStudy() {
           />
 
           <div className="px-5 md:px-12" style={{ maxWidth: '1240px', margin: '0 auto', position: 'relative' }}>
-            {/* Top Category Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: 'var(--c-muted)',
-                marginBottom: '2.5rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
-              }}
-            >
-              <span style={{ display: 'inline-block', width: '24px', height: '1px', background: 'var(--c-muted)' }} />
-              UX / PRODUCT DESIGN CASE STUDY
-            </motion.div>
-
             <div>
               <div style={{ maxWidth: '860px' }}>
                 {/* Subtitle / Tagline */}
