@@ -12,6 +12,7 @@ import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 
 import SilvaletCaseStudy from './pages/SilvaletCaseStudy';
+import CaseStudy from './pages/CaseStudy';
 
 export default function App() {
   const location = useLocation();
@@ -23,6 +24,8 @@ export default function App() {
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
+            <Route path="/case-study" element={<CaseStudy />} />
+            <Route path="/case-studies" element={<Navigate to="/case-study" replace />} />
             <Route path="/works" element={<Work />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/ui-ux" element={<Navigate to="/works" replace />} />

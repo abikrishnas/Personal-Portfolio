@@ -6,10 +6,9 @@ import ScrollReveal from '../components/ScrollReveal';
 import { ScrollAnimatedHeading } from '../components/AnimatedHeading';
 import { projects } from '../data/projects';
 import { posters } from '../data/posters';
-import { articles } from '../data/articles';
 import { useTheme } from '../context/ThemeContext';
 
-const FILTERS = ['All', 'Case Study', 'User Interfaces', 'Graphic Arts'];
+const FILTERS = ['All', 'User Interfaces', 'Graphic Arts'];
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -20,7 +19,6 @@ export default function Work() {
     setTheme('light');
   }, [setTheme]);
 
-  const caseStudyItems = articles.map(a => ({ ...a, itemType: 'Case Study' }));
   const uiItems = projects.map(p => ({ ...p, itemType: 'User Interfaces' }));
   const posterItems = posters.map(p => ({ ...p, itemType: 'Graphic Arts' }));
 
@@ -77,10 +75,10 @@ export default function Work() {
           />
           <ScrollReveal delay={0.15}>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '540px', lineHeight: 1.7, marginBottom: '2rem' }}>
-              A combined showcase of UX & design case studies, user interfaces, and graphic arts.
+              A combined showcase of user interfaces and graphic arts.
             </p>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>
-              {caseStudyItems.length + uiItems.length + posterItems.length} Total Works Featured
+              {uiItems.length + posterItems.length} Total Works Featured
             </p>
           </ScrollReveal>
         </div>
@@ -117,42 +115,7 @@ export default function Work() {
         {/* ── SECTIONS DISPLAY ── */}
         <div style={{ paddingBottom: '6rem' }}>
           
-          {/* 1. CASE STUDY FILTER */}
-          {(activeFilter === 'All' || activeFilter === 'Case Study') && (
-            <div style={{ marginBottom: '5rem' }}>
-              <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem' }}>
-                <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
-                  Case Studies
-                </h2>
-                <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                  {caseStudyItems.length} Featured Case Study
-                </span>
-              </div>
-              <motion.div
-                layout
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                  gap: '1.75rem',
-                }}
-              >
-                <AnimatePresence mode="popLayout">
-                  {caseStudyItems.map((item, i) => (
-                    <motion.div
-                      key={`cs-${item.id}`}
-                      layout
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.94 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
-                    >
-                      <CaseStudyCard article={item} />
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </motion.div>
-            </div>
-          )}
+
 
           {/* 2. USER INTERFACES */}
           {(activeFilter === 'All' || activeFilter === 'User Interfaces') && (
@@ -277,109 +240,7 @@ export default function Work() {
   );
 }
 
-{/* ── 1. CASE STUDY CARD COMPONENT (PROJECT NAME & SUB HEADING ONLY) ── */}
-function CaseStudyCard({ article }) {
-  const [hovered, setHovered] = useState(false);
-  const isComing = article.isComingSoon || article.slug === 'releasing-soon';
-  const targetLink = article.link || (article.id === 1 ? '/case-study/silvalet' : `/writing/${article.slug}`);
 
-  return (
-    <Link
-      to={targetLink}
-      data-cursor="card"
-      style={{ display: 'block', textDecoration: 'none', height: '100%' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div
-        className="theme-surface theme-border"
-        style={{
-          borderRadius: '4px',
-          overflow: 'hidden',
-          borderWidth: '1px',
-          borderStyle: 'solid',
-          padding: '2rem 1.75rem',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          transition: 'all 0.3s ease',
-          borderColor: hovered ? 'var(--c-primary)' : 'var(--c-border)',
-          boxShadow: hovered ? '0 12px 30px rgba(0,0,0,0.08)' : 'none',
-          transform: hovered ? 'translateY(-3px)' : 'none',
-        }}
-      >
-        <div>
-          {/* Top Label */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-            <span
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.6875rem',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                fontWeight: 600,
-                color: 'var(--c-primary)',
-                background: 'rgba(150, 150, 150, 0.1)',
-                padding: '0.25rem 0.625rem',
-                borderRadius: '999px',
-                border: '1px solid var(--c-border)',
-              }}
-            >
-              Case Study
-            </span>
-            <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)' }}>
-              {article.readTime || 'UX Research'}
-            </span>
-          </div>
-
-          {/* Project Name (Title) */}
-          <h3
-            style={{
-              fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(1.35rem, 2vw, 1.65rem)',
-              color: 'var(--c-primary)',
-              lineHeight: 1.25,
-              marginBottom: '1rem',
-              transition: 'color 0.2s ease',
-            }}
-          >
-            {article.title}
-          </h3>
-
-          {/* Sub Heading (Excerpt Only) */}
-          <p
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.9375rem',
-              color: 'var(--c-muted)',
-              lineHeight: 1.65,
-              fontWeight: 400,
-            }}
-          >
-            {article.excerpt}
-          </p>
-        </div>
-
-        {/* Read Case Study Action Link */}
-        <div style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              color: hovered ? 'var(--c-primary)' : 'var(--c-muted)',
-              transition: 'color 0.2s ease',
-              letterSpacing: '0.03em',
-            }}
-          >
-            {isComing ? 'Releasing Soon →' : 'Read Case Study →'}
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
 
 {/* ── 2. USER INTERFACES CARD COMPONENT ── */}
 function UserInterfaceCard({ project }) {

@@ -210,8 +210,7 @@ export default function About() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
                 {[
                   { label: 'Based in', value: 'Trivandrum, IN' },
-                  { label: 'Experience', value: '2+ Years (Professional, Internship & Freelance)' },
-                  { label: 'Available for', value: 'Freelance & Full-time' },
+                  { label: 'Experience', value: '1 Year 3 Months Professional Experience' },
                 ].map(({ label, value }) => (
                   <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBlock: '1rem', borderBottom: '1px solid var(--c-border)' }}>
                     <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>{label}</p>
