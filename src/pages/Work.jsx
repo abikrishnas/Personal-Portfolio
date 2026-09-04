@@ -85,7 +85,7 @@ export default function Work() {
 
         {/* ── FILTER TABS ── */}
         <ScrollReveal>
-          <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', paddingTop: '2.5rem', paddingBottom: '3.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', paddingTop: '1.75rem', paddingBottom: '2.25rem' }}>
             {FILTERS.map(f => (
               <button
                 key={f}
@@ -113,15 +113,15 @@ export default function Work() {
         </ScrollReveal>
 
         {/* ── SECTIONS DISPLAY ── */}
-        <div style={{ paddingBottom: '6rem' }}>
+        <div style={{ paddingBottom: '3.5rem' }}>
           
 
 
           {/* 2. USER INTERFACES */}
           {(activeFilter === 'All' || activeFilter === 'User Interfaces') && (
-            <div style={{ marginBottom: activeFilter === 'All' ? '5rem' : '0' }}>
+            <div style={{ marginBottom: activeFilter === 'All' ? '3.5rem' : '0' }}>
               {activeFilter === 'All' && (
-                <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem' }}>
+                <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
                   <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
                     User Interfaces
                   </h2>
@@ -160,7 +160,7 @@ export default function Work() {
           {(activeFilter === 'All' || activeFilter === 'Graphic Arts') && (
             <div>
               {activeFilter === 'All' && (
-                <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem' }}>
+                <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
                   <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
                     Graphic Arts
                   </h2>
@@ -211,7 +211,7 @@ export default function Work() {
       </AnimatePresence>
 
       {/* ── BOTTOM CTA ── */}
-      <div style={{ borderTop: '1px solid var(--c-border)', padding: '6rem 2.5rem', textAlign: 'center' }}>
+      <div style={{ borderTop: '1px solid var(--c-border)', padding: '3.5rem 1.25rem', textAlign: 'center' }}>
         <ScrollReveal>
           <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
             Let's build something together

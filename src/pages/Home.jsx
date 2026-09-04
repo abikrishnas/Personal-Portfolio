@@ -521,12 +521,12 @@ function TestimonialCarousel() {
   return (
     <section className="page-container section-spacing">
       <ScrollReveal>
-        <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3rem', transition: 'color 0.45s ease' }}>
+        <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '1.5rem', transition: 'color 0.45s ease' }}>
           What people say
         </p>
       </ScrollReveal>
 
-      <div style={{ position: 'relative', minHeight: '180px' }}>
+      <div style={{ position: 'relative', minHeight: '140px' }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -536,7 +536,7 @@ function TestimonialCarousel() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div style={{ maxWidth: '750px' }}>
-              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.25rem, 2.5vw, 1.625rem)', color: 'var(--c-primary)', lineHeight: 1.55, marginBottom: '1.75rem', fontStyle: 'italic', transition: 'color 0.45s ease' }}>
+              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.25rem, 2.5vw, 1.625rem)', color: 'var(--c-primary)', lineHeight: 1.55, marginBottom: '1.25rem', fontStyle: 'italic', transition: 'color 0.45s ease' }}>
                 "{testimonials[active].quote}"
               </p>
               <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-primary)', fontWeight: 500, transition: 'color 0.45s ease' }}>
@@ -551,7 +551,7 @@ function TestimonialCarousel() {
       </div>
 
       {/* Dots */}
-      <div style={{ display: 'flex', gap: '0.75rem', marginTop: '2rem' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem' }}>
         {testimonials.map((_, i) => (
           <button
             key={i}
@@ -602,11 +602,13 @@ export default function Home() {
       <section
         className="page-container"
         style={{
-          minHeight: '100vh',
+          minHeight: '82vh',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           position: 'relative',
+          paddingTop: '6rem',
+          paddingBottom: '2.5rem',
         }}
       >
         {/* Status label */}
@@ -614,7 +616,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.5 }}
-          style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '2.5rem' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.75rem' }}
         >
           <span
             className="status-dot"
@@ -635,7 +637,7 @@ export default function Home() {
             fontSize: 'clamp(2.25rem, 7.5vw, 6.5rem)',
             lineHeight: 1.05,
             color: 'var(--c-primary)',
-            marginBottom: '2rem',
+            marginBottom: '1.5rem',
             letterSpacing: '-0.01em',
             transition: 'color 0.45s ease',
           }}
@@ -646,7 +648,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75, duration: 0.5 }}
-          style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '520px', lineHeight: 1.7, transition: 'color 0.45s ease', marginBottom: '2.5rem' }}
+          style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '520px', lineHeight: 1.7, transition: 'color 0.45s ease', marginBottom: '2rem' }}
         >
           Crafting digital products, user interfaces, and human-centered experiences where every detail is considered and nothing is accidental.
         </motion.p>
@@ -656,7 +658,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.5 }}
-          style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem', zIndex: 10 }}
+          style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem', zIndex: 10 }}
         >
           <Link
             to="/works"
@@ -719,7 +721,7 @@ export default function Home() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1 }}
           className="hidden md:flex"
-          style={{ position: 'absolute', bottom: '2.5rem', left: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}
+          style={{ position: 'absolute', bottom: '1.5rem', left: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}
         >
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', transition: 'color 0.45s ease' }}>
             Scroll Down
@@ -736,7 +738,7 @@ export default function Home() {
 
       {/* ── INTRO 2-COLUMN SECTION ── */}
       <div className="page-container">
-        <section className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-12 md:gap-20 pb-16 md:pb-24" style={{ alignItems: 'start', borderBottom: '1px solid var(--c-border)' }}>
+        <section className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-12 md:gap-20 pb-10 md:pb-16" style={{ alignItems: 'start', borderBottom: '1px solid var(--c-border)' }}>
           {/* Portrait */}
           <ScrollReveal>
             <div style={{ position: 'relative', borderRadius: '4px', overflow: 'hidden', aspectRatio: '3/4', background: '#111111' }}>
@@ -751,17 +753,17 @@ export default function Home() {
           {/* Bio */}
           <div>
             <ScrollReveal>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.1875rem', color: 'var(--c-primary)', lineHeight: 1.8, marginBottom: '1.75rem', fontWeight: 400 }}>
+              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.1875rem', color: 'var(--c-primary)', lineHeight: 1.8, marginBottom: '1.25rem', fontWeight: 400 }}>
                 I enjoy solving problems through design by creating user-friendly experiences, meaningful visuals, and effective digital solutions. With experience in UI/UX design, I focus on understanding challenges, finding creative solutions, and delivering work that creates real impact.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.08}>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', lineHeight: 1.8, marginBottom: '1.5rem' }}>
+              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', lineHeight: 1.8, marginBottom: '1.25rem' }}>
                 I’m always curious, open to new ideas, and driven to make every project better through thoughtful design, visual craft, and collaboration.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.14}>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', lineHeight: 1.8, marginBottom: '3rem' }}>
+              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', lineHeight: 1.8, marginBottom: '2rem' }}>
                 I work best as a bridge between disciplines, comfortable in Figma and in a code editor, able to speak to both designers and engineers with equal fluency. I believe this hybrid perspective leads to better outcomes.
               </p>
             </ScrollReveal>
@@ -773,7 +775,7 @@ export default function Home() {
                   { label: 'Based in', value: 'Trivandrum, IN' },
                   { label: 'Experience', value: '1 Year 3 Months Professional Experience' },
                 ].map(({ label, value }) => (
-                  <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBlock: '1rem', borderBottom: '1px solid var(--c-border)' }}>
+                  <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBlock: '0.85rem', borderBottom: '1px solid var(--c-border)' }}>
                     <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>{label}</p>
                     <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.9375rem', color: 'var(--c-primary)' }}>{value}</p>
                   </div>
@@ -791,7 +793,7 @@ export default function Home() {
         {/* ── ADDITIONAL ACTIVITIES SECTION ── */}
         <section className="section-spacing">
           <ScrollReveal>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3.5rem', textAlign: 'center' }}>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2rem', textAlign: 'center' }}>
               Additional Activities & Impact
             </p>
           </ScrollReveal>
@@ -800,7 +802,7 @@ export default function Home() {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '2.5rem 1.5rem',
+              gap: '2rem 1.5rem',
               justifyContent: 'center',
               alignItems: 'start',
             }}
@@ -811,15 +813,15 @@ export default function Home() {
                   {/* Red Blob Badge with White Icon */}
                   <div
                     style={{
-                      width: '120px',
-                      height: '120px',
+                      width: '100px',
+                      height: '100px',
                       background: 'linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)',
                       borderRadius: act.blobShape,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      margin: '0 auto 1.5rem auto',
-                      boxShadow: '0 12px 30px rgba(220, 38, 38, 0.35)',
+                      margin: '0 auto 1.25rem auto',
+                      boxShadow: '0 10px 25px rgba(220, 38, 38, 0.35)',
                       transition: 'transform 0.3s ease, boxShadow 0.3s ease',
                     }}
                   >
@@ -833,7 +835,7 @@ export default function Home() {
                       fontSize: '1.0625rem',
                       fontWeight: 700,
                       color: 'var(--c-primary)',
-                      marginBottom: '0.4rem',
+                      marginBottom: '0.3rem',
                       lineHeight: 1.3,
                     }}
                   >
@@ -865,7 +867,7 @@ export default function Home() {
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '0.5rem' }}>
               Core Capabilities
             </p>
-            <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3.25rem)', color: 'var(--c-primary)', marginBottom: '2.5rem' }}>
+            <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3.25rem)', color: 'var(--c-primary)', marginBottom: '1.75rem' }}>
               Skills
             </h2>
           </ScrollReveal>
@@ -880,7 +882,7 @@ export default function Home() {
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '0.5rem' }}>
               Software & Technologies
             </p>
-            <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3.25rem)', color: 'var(--c-primary)', marginBottom: '2.5rem' }}>
+            <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3.25rem)', color: 'var(--c-primary)', marginBottom: '1.75rem' }}>
               Tools
             </h2>
           </ScrollReveal>
@@ -892,16 +894,16 @@ export default function Home() {
         {/* ── WORK EXPERIENCE TIMELINE ── */}
         <section className="section-spacing" style={{ borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3.5rem' }}>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2rem' }}>
               Work Experience
             </p>
           </ScrollReveal>
           <div style={{ position: 'relative', paddingLeft: '2rem', borderLeft: '1px solid var(--c-border)' }}>
             {experience.map((exp, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
-                <div style={{ marginBottom: '3.5rem', position: 'relative' }}>
+                <div style={{ marginBottom: '2.5rem', position: 'relative' }}>
                   <div style={{ position: 'absolute', left: '-2.375rem', top: '0.4rem', width: '8px', height: '8px', borderRadius: '50%', background: 'var(--c-border)', border: '1px solid var(--c-muted)' }} />
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div>
                       <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)' }}>{exp.company}</p>
                       <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-muted)', marginTop: '0.2rem' }}>{exp.role} {exp.location ? `· ${exp.location}` : ''}</p>
@@ -918,14 +920,14 @@ export default function Home() {
         {/* ── EDUCATION SECTION ── */}
         <section className="section-spacing" style={{ borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3.5rem' }}>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2rem' }}>
               Education
             </p>
           </ScrollReveal>
           <div style={{ position: 'relative', paddingLeft: '2rem', borderLeft: '1px solid var(--c-border)' }}>
             {education.map((edu, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
-                <div style={{ marginBottom: '2.5rem', position: 'relative' }}>
+                <div style={{ marginBottom: '1.75rem', position: 'relative' }}>
                   <div style={{ position: 'absolute', left: '-2.375rem', top: '0.4rem', width: '8px', height: '8px', borderRadius: '50%', background: 'var(--c-border)', border: '1px solid var(--c-muted)' }} />
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div>
@@ -955,11 +957,11 @@ export default function Home() {
         }}
       >
         <ScrollReveal>
-          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2rem', transition: 'color 0.45s ease' }}>
+          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '1.25rem', transition: 'color 0.45s ease' }}>
             Let's collaborate
           </p>
         </ScrollReveal>
-        <div style={{ marginBottom: '1.5rem' }}>
+        <div style={{ marginBottom: '1.25rem' }}>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -971,7 +973,7 @@ export default function Home() {
           </motion.h2>
         </div>
         <ScrollReveal delay={0.15}>
-          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', marginBottom: '2.5rem', transition: 'color 0.45s ease' }}>
+          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', marginBottom: '1.75rem', transition: 'color 0.45s ease' }}>
             Let's make something great together.
           </p>
           <Link

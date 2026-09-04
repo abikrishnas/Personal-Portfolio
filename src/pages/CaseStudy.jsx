@@ -58,12 +58,12 @@ export default function CaseStudy() {
         </div>
 
         {/* ── CASE STUDIES GRID ── */}
-        <div style={{ paddingVertical: '4rem', paddingBottom: '6rem', paddingTop: '3.5rem' }}>
+        <div style={{ paddingBottom: '3.5rem', paddingTop: '2.5rem' }}>
           <div
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-              gap: '2rem',
+              gap: '1.75rem',
             }}
           >
             {articles.map((item, i) => (
@@ -80,7 +80,7 @@ export default function CaseStudy() {
         </div>
 
         {/* ── BOTTOM CTA ── */}
-        <div style={{ borderTop: '1px solid var(--c-border)', padding: '6rem 2.5rem', textAlign: 'center' }}>
+        <div style={{ borderTop: '1px solid var(--c-border)', padding: '3.5rem 1.25rem', textAlign: 'center' }}>
           <ScrollReveal>
             <h2
               style={{
