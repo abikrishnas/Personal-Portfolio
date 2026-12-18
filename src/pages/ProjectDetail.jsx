@@ -1,23 +1,23 @@
 import { useEffect } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, Navigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
 import ScrollReveal from '../components/ScrollReveal';
 import ProjectCard from '../components/ProjectCard';
+import { ScrollOpacityText } from '../components/PortfolioChrome';
 import { projects, getProjectBySlug } from '../data/projects';
 import { useTheme } from '../context/ThemeContext';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
-
   const { setTheme } = useTheme();
 
   useEffect(() => {
-    setTheme('dark');
+    setTheme('light');
   }, [slug, setTheme]);
 
-  const currentIndex = projects.findIndex(p => p.slug === slug);
+  const currentIndex = projects.findIndex((p) => p.slug === slug);
   const nextProjects = [];
   if (currentIndex !== -1) {
     for (let i = 1; i <= 3; i++) {
@@ -25,200 +25,191 @@ export default function ProjectDetail() {
     }
   }
 
-  if (!project) return <Navigate to="/ui-ux" replace />;
+  if (!project) return <Navigate to="/works" replace />;
+
+  const primaryActionUrl = project.figmaUrl || project.externalUrl || '';
+  const primaryActionLabel = project.figmaUrl ? 'Figma Design File' : 'Visit Live Site';
 
   return (
     <PageTransition>
-      {/* ── HERO IMAGE ── */}
-      <div style={{ position: 'relative', height: '90vh', overflow: 'hidden', marginTop: '0' }}>
-        <motion.img
-          src={project.images[0]}
-          alt={project.title}
-          initial={{ scale: 1.06 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-        />
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to top, rgba(12,12,12,0.75) 0%, rgba(12,12,12,0.2) 60%, transparent 100%)' }} />
-
-        {/* Project title overlay */}
-        <div style={{ position: 'absolute', bottom: '4rem', left: 0, right: 0 }}>
-          <div className="px-5 md:px-10" style={{ maxWidth: '1280px', margin: '0 auto' }}>
-            <div className="project-hero-overlay-card">
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(240,236,228,0.6)', marginBottom: '0.75rem' }}
-              >
-                {project.category}
-              </motion.p>
-              <div style={{ display: 'flex', width: '100%' }}>
-                <motion.h1
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 5vw, 4rem)', color: '#f0ece4', lineHeight: 1.1 }}
-                >
-                  {project.title}
-                </motion.h1>
-              </div>
-
-              {/* Engagement, Year, Services Strip & Figma CTA */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem', marginTop: '2rem', width: '100%' }}>
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.6 }}
-                  style={{
-                    display: 'flex',
-                    gap: '3rem',
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  {[
-                    { label: 'Engagement', value: project.Engagement || project.location },
-                    { label: 'Year', value: project.year },
-                    { label: 'Services', value: project.services },
-                  ].map(({ label, value }) => (
-                    <div key={label}>
-                      <p style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontSize: '0.625rem',
-                        fontWeight: 600,
-                        letterSpacing: '0.12em',
-                        textTransform: 'uppercase',
-                        color: 'rgba(240, 236, 228, 0.45)',
-                        marginBottom: '0.35rem',
-                      }}>
-                        {label}
-                      </p>
-                      <p style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontSize: '0.875rem',
-                        fontWeight: 400,
-                        color: '#f0ece4',
-                      }}>
-                        {value}
-                      </p>
-                    </div>
-                  ))}
-                </motion.div>
-
-                <motion.a
-                  href={project.figmaUrl || "https://www.figma.com"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.65, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    backdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    color: '#f0ece4',
-                    borderRadius: '999px',
-                    padding: '0.95rem 2rem',
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    textDecoration: 'none',
-                    transition: 'all 0.3s ease',
-                    cursor: 'pointer',
-                    marginBottom: '0.5rem',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                    e.currentTarget.style.transform = 'translateY(0)';
-                  }}
-                >
-                  <span>Figma Design File</span>
-                </motion.a>
-              </div>
-            </div>
+      <div
+        className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-[80px] pt-[128px] md:pt-[204px]"
+        style={{ fontFamily: 'var(--font-satoshi)' }}
+      >
+        {/* ── HEADER ── */}
+        <section aria-label="Project header" data-cursor-label={project.title}>
+          <div className="mb-6">
+            <Link
+              to="/works"
+              className="inline-flex items-center gap-2 text-[14px] uppercase tracking-wider text-[#848484] hover:text-[#ff0000] transition-colors no-underline"
+            >
+              <span>←</span>
+              <span>Back to Works</span>
+            </Link>
           </div>
-        </div>
-      </div>
 
-      <div className="px-5 md:px-10" style={{ maxWidth: '1280px', margin: '0 auto' }}>
-        {/* ── OVERVIEW ── */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 section-spacing" style={{ alignItems: 'start' }}>
-          <ScrollReveal>
-            <div>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '1.5rem' }}>
-                Overview
-              </p>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-primary)', lineHeight: 1.85 }}>
-                {project.description}
-              </p>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-4"
+          >
+            <div className="flex flex-wrap items-center gap-3 text-[14px] md:text-[18px] text-[#313131]">
+              <span className="uppercase">{project.category}</span>
+              <img src="/images/home/dot-red.svg" alt="" className="w-[7px] h-[7px] shrink-0" />
+              <span className="tabular-nums text-[#848484]">{project.year}</span>
             </div>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <div>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '1.5rem' }}>
-                The Challenge
-              </p>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-primary)', lineHeight: 1.85 }}>
-                {project.challenge}
-              </p>
+
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <h1
+                className="font-medium text-[#313131] text-[clamp(2.5rem,6vw,5.25rem)] leading-[1.1]"
+                style={{ fontFamily: 'var(--font-notch)' }}
+              >
+                {project.title}
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {primaryActionUrl && (
+                  <a
+                    href={primaryActionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-[10px] bg-[#313131] hover:bg-[#ff0000] text-white px-[20px] py-[15px] rounded-[6px] text-[16px] md:text-[18px] leading-none no-underline transition-colors focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+                  >
+                    <span>{primaryActionLabel}</span>
+                    <span className="inline-flex items-center justify-center w-[12px] h-[12px] -rotate-90 shrink-0">
+                      <img
+                        src="/images/home/arrow-up-right-white.svg"
+                        alt=""
+                        className="w-[12px] h-[12px]"
+                      />
+                    </span>
+                  </a>
+                )}
+
+                {project.slug === 'Silvalet' && (
+                  <Link
+                    to="/case-study/silvalet"
+                    className="inline-flex items-center justify-center gap-[10px] bg-[#ff0000] text-white px-[20px] py-[15px] rounded-[6px] text-[16px] md:text-[18px] leading-none no-underline hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+                  >
+                    <span>Full Case Study</span>
+                    <span className="inline-flex items-center justify-center w-[12px] h-[12px] -rotate-90 shrink-0">
+                      <img
+                        src="/images/home/arrow-up-right-white.svg"
+                        alt=""
+                        className="w-[12px] h-[12px]"
+                      />
+                    </span>
+                  </Link>
+                )}
+              </div>
             </div>
-          </ScrollReveal>
+
+            {/* Metadata strip */}
+            <div className="mt-6 pt-6 border-t border-[#848484]/25 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {[
+                { label: 'ENGAGEMENT', value: project.Engagement || project.location },
+                { label: 'YEAR', value: project.year },
+                { label: 'SERVICES', value: project.services },
+              ].map(({ label, value }) => (
+                <div key={label}>
+                  <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-1">
+                    {label}
+                  </p>
+                  <p className="text-[16px] text-[#313131]">{value}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Hero visual */}
+          <div className="mt-10 rounded-[15px] overflow-hidden border border-[#848484]/25 bg-[#f7f7f7]">
+            <motion.img
+              src={project.images[0]}
+              alt={project.title}
+              initial={{ scale: 1.03 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-h-[680px] object-cover block"
+            />
+          </div>
         </section>
 
-        {/* ── FULL-BLEED IMAGES ── */}
-        <div className="flex flex-col gap-16 md:gap-24 mb-16 md:mb-24">
-          {project.images.slice(1).map((img, i) => (
-            <ScrollReveal key={i} delay={i * 0.08}>
-              <div>
-                <img
-                  src={img}
-                  alt={`${project.title} ${i + 2}`}
-                  style={{ width: '100%', height: 'auto', maxHeight: '700px', objectFit: 'cover', borderRadius: '2px', display: 'block' }}
-                />
-                <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', marginTop: '0.75rem', letterSpacing: '0.04em' }}>
-                  {project.title} — Visual {i + 2}
-                </p>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
+        {/* ── OVERVIEW & CHALLENGE ── */}
+        <section
+          data-cursor-label="Overview & Challenge"
+          className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 pb-16 border-b border-[#848484]/25"
+        >
+          <div>
+            <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-3">
+              OVERVIEW
+            </p>
+            <ScrollOpacityText
+              text={project.description}
+              className="text-[18px] md:text-[22px] leading-[1.6] text-[#313131]"
+            />
+          </div>
+
+          <div>
+            <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-3">
+              THE CHALLENGE
+            </p>
+            <p className="text-[17px] md:text-[20px] leading-[1.65] text-[#555555]">
+              {project.challenge}
+            </p>
+          </div>
+        </section>
+
+        {/* ── VISUAL SHOWCASE GALLERY ── */}
+        {project.images.length > 1 && (
+          <section className="mt-16 md:mt-24 flex flex-col gap-12">
+            {project.images.slice(1).map((img, i) => (
+              <ScrollReveal key={i} delay={i * 0.06}>
+                <figure>
+                  <div className="rounded-[15px] overflow-hidden border border-[#848484]/25 bg-[#f7f7f7]">
+                    <img
+                      src={img}
+                      alt={`${project.title} visual ${i + 2}`}
+                      className="w-full max-h-[700px] object-cover block"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-[13px] text-[#848484]">
+                    {project.title} — Visual {i + 2}
+                  </figcaption>
+                </figure>
+              </ScrollReveal>
+            ))}
+          </section>
+        )}
 
         {/* ── PROCESS ── */}
-        <section className="section-spacing" style={{ borderTop: '1px solid var(--c-border)' }}>
-          <ScrollReveal>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3rem' }}>
-              Process
-            </p>
-          </ScrollReveal>
-          <div>
+        <section data-cursor-label="Design Process" className="mt-16 md:mt-24 pt-14 border-t border-[#848484]/25">
+          <p className="text-[14px] md:text-[18px] uppercase text-[#313131] mb-2">WORKFLOW</p>
+          <h2
+            className="font-medium text-[32px] md:text-[44px] text-[#313131] mb-10"
+            style={{ fontFamily: 'var(--font-notch)' }}
+          >
+            Design <span className="text-[#ff0000]">Process</span>.
+          </h2>
+
+          <div className="border-t border-[#848484]/25">
             {project.process.map((step, i) => (
-              <ScrollReveal key={i} delay={i * 0.08}>
-                <div
-                  className="grid grid-cols-[3rem_1fr] gap-4 md:gap-8"
-                  style={{
-                    paddingBlock: '2.5rem',
-                    borderBottom: '1px solid var(--c-border)',
-                    alignItems: 'start',
-                  }}
-                >
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums', paddingTop: '0.2rem' }}>
+              <ScrollReveal key={i} delay={i * 0.06}>
+                <div className="grid grid-cols-[3.5rem_1fr] gap-4 md:gap-8 py-8 border-b border-[#848484]/25 items-start">
+                  <span
+                    className="font-medium text-[24px] text-[#ff0000] tabular-nums leading-none pt-1"
+                    style={{ fontFamily: 'var(--font-notch)' }}
+                  >
                     {step.step}
-                  </p>
+                  </span>
                   <div>
-                    <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)', marginBottom: '0.75rem' }}>
+                    <h3
+                      className="font-medium text-[22px] md:text-[26px] text-[#313131] mb-2"
+                      style={{ fontFamily: 'var(--font-notch)' }}
+                    >
                       {step.title}
-                    </p>
-                    <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.9375rem', color: 'var(--c-muted)', lineHeight: 1.7 }}>
+                    </h3>
+                    <p className="text-[16px] md:text-[18px] text-[#555555] leading-[1.65]">
                       {step.desc}
                     </p>
                   </div>
@@ -229,20 +220,26 @@ export default function ProjectDetail() {
         </section>
 
         {/* ── RESULTS ── */}
-        <section className="section-spacing" style={{ borderTop: '1px solid var(--c-border)' }}>
-          <ScrollReveal>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '3rem' }}>
-              Results
-            </p>
-          </ScrollReveal>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '2rem' }}>
+        <section data-cursor-label="Key Results" className="mt-16 md:mt-24 pt-14 border-t border-[#848484]/25">
+          <p className="text-[14px] md:text-[18px] uppercase text-[#313131] mb-2">IMPACT</p>
+          <h2
+            className="font-medium text-[32px] md:text-[44px] text-[#313131] mb-10"
+            style={{ fontFamily: 'var(--font-notch)' }}
+          >
+            Key <span className="text-[#ff0000]">Results</span>.
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {project.stats.map((stat, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <div style={{ borderTop: '1px solid var(--c-border)', paddingTop: '1.5rem' }}>
-                  <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', color: 'var(--c-primary)', lineHeight: 1, marginBottom: '0.75rem' }}>
+              <ScrollReveal key={i} delay={i * 0.08}>
+                <div className="rounded-[15px] bg-[#f7f7f7] border border-[#848484]/25 p-7 h-full">
+                  <p
+                    className="font-medium text-[44px] md:text-[56px] text-[#ff0000] leading-none mb-3"
+                    style={{ fontFamily: 'var(--font-notch)' }}
+                  >
                     {stat.value}
                   </p>
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.875rem', color: 'var(--c-muted)', lineHeight: 1.5 }}>
+                  <p className="text-[15px] md:text-[16px] text-[#555555] leading-relaxed">
                     {stat.label}
                   </p>
                 </div>
@@ -250,26 +247,19 @@ export default function ProjectDetail() {
             ))}
           </div>
         </section>
-      </div>
 
-      {/* ── NEXT PROJECTS ── */}
-      <section className="px-5 md:px-10 section-spacing" style={{ maxWidth: '1280px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
-        <p style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '0.6875rem',
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
-          color: 'var(--c-muted)',
-          marginBottom: '3rem'
-        }}>
-          Next Projects
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
-          {nextProjects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
-      </section>
+        {/* ── NEXT PROJECTS ── */}
+        <section className="mt-16 md:mt-24 pt-14 border-t border-[#848484]/25">
+          <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-8">
+            NEXT PROJECTS
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {nextProjects.map((p, i) => (
+              <ProjectCard key={p.id} project={p} index={i} />
+            ))}
+          </div>
+        </section>
+      </div>
     </PageTransition>
   );
 }

@@ -1,39 +1,49 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
-import ScrollReveal from '../components/ScrollReveal';
-import { ScrollAnimatedHeading } from '../components/AnimatedHeading';
+import { ScrollOpacityText } from '../components/PortfolioChrome';
 
 const contactLinks = [
-  { label: 'Email', buttonText: 'Send Email', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=abikrishna.prof@gmail.com' },
-  { label: 'LinkedIn', buttonText: 'Connect', href: 'https://www.linkedin.com/in/abikrishna-s' },
-  { label: 'WhatsApp', buttonText: 'Chat', href: 'https://wa.me/918606313088' },
-  { label: 'Instagram', buttonText: 'Follow', href: 'https://www.instagram.com/just__.abi' },
+  {
+    label: 'Email',
+    buttonText: 'Send Email',
+    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=abikrishna.prof@gmail.com',
+  },
+  {
+    label: 'LinkedIn',
+    buttonText: 'Connect',
+    href: 'https://www.linkedin.com/in/abikrishna-s',
+  },
+  {
+    label: 'WhatsApp',
+    buttonText: 'Chat',
+    href: 'https://wa.me/918606313088',
+  },
+  {
+    label: 'Instagram',
+    buttonText: 'Follow',
+    href: 'https://www.instagram.com/just__.abi',
+  },
 ];
 
-function FloatingField({ id, label, type = 'text', isTextarea = false, value, onChange, required = true }) {
-  const hasValue = value.length > 0;
-
+function FormField({ id, label, type = 'text', isTextarea = false, value, onChange, placeholder, required = true }) {
   return (
-    <div className={`floating-label-group ${hasValue ? 'has-value' : ''}`} style={{ paddingTop: '1.5rem', paddingBottom: '0.75rem', borderBottom: '1px solid var(--c-border)', marginBottom: '0.25rem' }}>
+    <div className="flex flex-col gap-2">
+      <label
+        htmlFor={id}
+        className="text-[12px] font-bold tracking-wider uppercase text-[#848484]"
+      >
+        {label}
+      </label>
       {isTextarea ? (
         <textarea
           id={id}
           value={value}
           onChange={onChange}
           required={required}
-          rows={5}
-          style={{
-            width: '100%',
-            background: 'none',
-            border: 'none',
-            outline: 'none',
-            color: 'var(--c-primary)',
-            fontFamily: 'Inter, sans-serif',
-            fontSize: '1rem',
-            resize: 'none',
-            paddingTop: '1.25rem',
-          }}
+          rows={4}
+          placeholder={placeholder}
+          className="w-full bg-white border border-[#848484]/30 rounded-[8px] px-4 py-3 text-[16px] text-[#313131] placeholder:text-[#848484]/70 focus:outline-none focus:border-[#ff0000] transition-colors resize-none"
         />
       ) : (
         <input
@@ -42,20 +52,10 @@ function FloatingField({ id, label, type = 'text', isTextarea = false, value, on
           value={value}
           onChange={onChange}
           required={required}
-          style={{
-            width: '100%',
-            background: 'none',
-            border: 'none',
-            outline: 'none',
-            color: 'var(--c-primary)',
-            fontFamily: 'Inter, sans-serif',
-            fontSize: '1rem',
-            paddingTop: '0.5rem',
-            paddingBottom: '0.25rem',
-          }}
+          placeholder={placeholder}
+          className="w-full bg-white border border-[#848484]/30 rounded-[8px] px-4 py-3 text-[16px] text-[#313131] placeholder:text-[#848484]/70 focus:outline-none focus:border-[#ff0000] transition-colors"
         />
       )}
-      <label htmlFor={id}>{label}</label>
     </div>
   );
 }
@@ -67,7 +67,7 @@ export default function Contact() {
   const [error, setError] = useState(null);
 
   const handleChange = (field) => (e) => {
-    setFormData(v => ({ ...v, [field]: e.target.value }));
+    setFormData((v) => ({ ...v, [field]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
@@ -75,34 +75,34 @@ export default function Contact() {
     setIsSubmitting(true);
     setError(null);
 
-    // Use environment key if provided, or fallback to default Web3Forms access key
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'b1a4fd34-9136-43bb-b5fa-9485a662d2f5';
+    const accessKey =
+      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'b1a4fd34-9136-43bb-b5fa-9485a662d2f5';
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           access_key: accessKey,
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          subject: `New Portfolio Message from ${formData.name || 'Visitor'}`
-        })
+          subject: `New Portfolio Message from ${formData.name || 'Visitor'}`,
+        }),
       });
 
       const result = await response.json();
       if (result.success) {
         setSubmitted(true);
       } else {
-        setError(result.message || "Failed to send message via contact service.");
+        setError(result.message || 'Failed to send message via contact service.');
       }
     } catch (err) {
-      console.error("Error sending contact form message:", err);
-      setError("An error occurred while sending the message. Please check your connection.");
+      console.error('Error sending contact form message:', err);
+      setError('An error occurred while sending the message. Please check your connection.');
     } finally {
       setIsSubmitting(false);
     }
@@ -110,161 +110,144 @@ export default function Contact() {
 
   return (
     <PageTransition>
-      <div className="page-container">
-        {/* ── AVAILABILITY STRIP ── */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="pt-24 md:pt-36"
-          style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '4rem' }}
-        >
-          <span className="status-dot" style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#22c55e', display: 'inline-block', flexShrink: 0 }} />
-          <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', letterSpacing: '0.06em', color: 'var(--c-muted)' }}>
-            Currently available for new projects
-          </p>
-        </motion.div>
+      <div
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[80px] pt-12 sm:pt-[136px] lg:pt-[204px]"
+        style={{ fontFamily: 'var(--font-satoshi)' }}
+      >
+        {/* ── HEADER ── */}
+        <section aria-label="Contact overview">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-[9px] items-start"
+          >
+            <div className="flex flex-wrap items-center gap-4 py-[6px]">
+              <p className="text-[14px] sm:text-[18px] lg:text-[20.912px] leading-normal text-[#313131] whitespace-pre">
+                {'ABIKRISHNA S  |  CONTACT'}
+              </p>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#f7f7f7] border border-[#848484]/25 text-[12px] sm:text-[13px] text-[#313131]">
+                <span className="status-dot w-[7px] h-[7px] rounded-full bg-[#22c55e] inline-block shrink-0" />
+                Currently available for new projects
+              </span>
+            </div>
 
-        {/* ── PAGE HEADER ── */}
-        <div className="pb-12 md:pb-24" style={{ borderBottom: '1px solid var(--c-border)' }}>
-          <ScrollAnimatedHeading
-            text={["Let's Work", 'Together']}
-            tag="h1"
-            style={{
-              fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(2.25rem, 7vw, 6rem)',
-              color: 'var(--c-primary)',
-              lineHeight: 1.05,
-              marginBottom: '1.5rem',
-            }}
-          />
-          <ScrollReveal delay={0.1}>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '440px', lineHeight: 1.7 }}>
-              Drop me a message or reach out directly. I typically respond within 24 hours.
-            </p>
-          </ScrollReveal>
-        </div>
+            <h1
+              className="font-medium text-[#313131] text-[clamp(2.1rem,6.12vw,5.51rem)] leading-[1.15]"
+              style={{ fontFamily: 'var(--font-notch)' }}
+            >
+              Let&apos;s <span className="text-[#ff0000]">Work</span> Together.
+            </h1>
+
+            <ScrollOpacityText
+              text="Drop me a message or reach out directly. I typically respond within 24 hours."
+              className="mt-2 text-[16px] sm:text-[20px] lg:text-[25px] leading-[1.5] text-[#313131] max-w-[760px]"
+            />
+          </motion.div>
+        </section>
 
         {/* ── TWO-COL LAYOUT ── */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-12 md:gap-24" style={{ paddingTop: '5rem', paddingBottom: '8rem', alignItems: 'start' }}>
-          {/* Left: Contact details */}
-          <ScrollReveal>
-            <div>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2rem' }}>
-                Reach Out
-              </p>
-              <div>
-                {contactLinks.map(({ label, buttonText, href }) => (
-                  <ContactRow key={label} label={label} buttonText={buttonText} href={href} />
-                ))}
-              </div>
-
-              {/* Tagline */}
-              <div style={{ marginTop: '4rem' }}>
-                <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.625rem', color: 'var(--c-primary)', lineHeight: 1.4 }}>
-                  "Design is not just what it looks like and feels like. Design is how it works."
-                </p>
-                <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', color: 'var(--c-muted)', marginTop: '0.75rem' }}>
-                  — Steve Jobs
-                </p>
-              </div>
+        <section className="mt-10 sm:mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 md:gap-12 lg:gap-20 items-start">
+          {/* Left: Reach Out */}
+          <div>
+            <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-4">
+              REACH OUT
+            </p>
+            <div className="border-t border-[#848484]/25">
+              {contactLinks.map(({ label, buttonText, href }) => (
+                <ContactRow key={label} label={label} buttonText={buttonText} href={href} />
+              ))}
             </div>
-          </ScrollReveal>
+          </div>
 
-          {/* Right: Form */}
-          <ScrollReveal delay={0.1}>
-            <div>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2rem' }}>
-                Send a Message
-              </p>
+          {/* Right: Form Card */}
+          <div className="rounded-[15px] bg-[#f7f7f7] border border-[#848484]/25 p-6 sm:p-10">
+            <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-6">
+              SEND A MESSAGE
+            </p>
 
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  style={{ paddingBlock: '3rem' }}
+            {submitted ? (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="py-10"
+              >
+                <h2
+                  className="font-medium text-[32px] text-[#313131] mb-3"
+                  style={{ fontFamily: 'var(--font-notch)' }}
                 >
-                  <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.75rem', color: 'var(--c-primary)', marginBottom: '1rem' }}>
-                    Message received.
-                  </p>
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1rem', color: 'var(--c-muted)', lineHeight: 1.7 }}>
-                    Thank you for reaching out. I'll be in touch within 24 hours.
-                  </p>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit}>
-                  <FloatingField
-                    id="name"
-                    label="Your Name"
-                    value={formData.name}
-                    onChange={handleChange('name')}
-                  />
-                  <FloatingField
-                    id="email"
-                    label="Email Address"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange('email')}
-                  />
-                  <FloatingField
-                    id="message"
-                    label="Your Message"
-                    isTextarea
-                    value={formData.message}
-                    onChange={handleChange('message')}
-                  />
-                  <div style={{ marginTop: '2.5rem' }}>
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        background: 'var(--c-pill-bg)',
-                        color: 'var(--c-pill-fg)',
-                        border: 'none',
-                        borderRadius: '999px',
-                        padding: '0.875rem 2rem',
-                        fontFamily: 'Inter, sans-serif',
-                        fontSize: '0.8125rem',
-                        fontWeight: 600,
-                        letterSpacing: '0.05em',
-                        textTransform: 'uppercase',
-                        transition: 'all 0.2s ease',
-                        opacity: isSubmitting ? 0.7 : 1,
-                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                      }}
-                    >
-                      {isSubmitting ? 'Sending...' : 'Send Message →'}
-                    </button>
+                  Message <span className="text-[#ff0000]">received</span>.
+                </h2>
+                <p className="text-[17px] text-[#555555] leading-relaxed">
+                  Thank you for reaching out. I&apos;ll be in touch within 24 hours.
+                </p>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                <FormField
+                  id="name"
+                  label="Your Name"
+                  placeholder="John Doe"
+                  value={formData.name}
+                  onChange={handleChange('name')}
+                />
+                <FormField
+                  id="email"
+                  label="Email Address"
+                  type="email"
+                  placeholder="john@example.com"
+                  value={formData.email}
+                  onChange={handleChange('email')}
+                />
+                <FormField
+                  id="message"
+                  label="Your Message"
+                  isTextarea
+                  placeholder="Tell me about your project, timeline, and goals..."
+                  value={formData.message}
+                  onChange={handleChange('message')}
+                />
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    data-cursor-label="Send Message ↗"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-[10px] bg-[#ff0000] text-white px-[20px] py-[15px] rounded-[6px] text-[17px] md:text-[20px] leading-none border-0 cursor-pointer hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+                  >
+                    <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                    {!isSubmitting && (
+                      <span className="inline-flex items-center justify-center w-[12px] h-[12px] -rotate-90 shrink-0">
+                        <img
+                          src="/images/home/arrow-up-right-white.svg"
+                          alt=""
+                          className="w-[12px] h-[12px]"
+                        />
+                      </span>
+                    )}
+                  </button>
+                </div>
+
+                {error && (
+                  <div className="p-4 rounded-[8px] bg-white border border-[#ff0000]/30">
+                    <p className="text-[14px] text-[#ff0000] leading-snug">{error}</p>
+                    <p className="text-[13px] text-[#555555] mt-2">
+                      Alternatively, send your email directly to{' '}
+                      <a
+                        href={`mailto:abikrishna.prof@gmail.com?subject=Contact from ${encodeURIComponent(
+                          formData.name || 'Portfolio Visitor'
+                        )}&body=${encodeURIComponent(formData.message)}`}
+                        className="text-[#313131] underline font-medium"
+                      >
+                        abikrishna.prof@gmail.com
+                      </a>
+                    </p>
                   </div>
-                  {error && (
-                    <div style={{ marginTop: '1.25rem' }}>
-                      <p style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontSize: '0.875rem',
-                        color: '#ef4444',
-                        lineHeight: 1.5,
-                      }}>
-                        {error}
-                      </p>
-                      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', color: 'var(--c-muted)', marginTop: '0.5rem' }}>
-                        Alternatively, send your email directly to{' '}
-                        <a
-                          href={`mailto:abikrishna.prof@gmail.com?subject=Contact from ${encodeURIComponent(formData.name || 'Portfolio Visitor')}&body=${encodeURIComponent(formData.message)}`}
-                          style={{ color: 'var(--c-primary)', textDecoration: 'underline' }}
-                        >
-                          abikrishna.prof@gmail.com
-                        </a>
-                      </p>
-                    </div>
-                  )}
-                </form>
-              )}
-            </div>
-          </ScrollReveal>
-        </div>
+                )}
+              </form>
+            )}
+          </div>
+        </section>
       </div>
     </PageTransition>
   );
@@ -272,56 +255,30 @@ export default function Contact() {
 
 function ContactRow({ label, buttonText, href }) {
   const [hovered, setHovered] = useState(false);
+  const canHover = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingBlock: '1.25rem',
-        borderBottom: '1px solid var(--c-border)',
-      }}
-    >
-      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>
-        {label}
-      </p>
-      
+    <div className="flex items-center justify-between gap-4 py-4 sm:py-5 border-b border-[#848484]/25">
+      <p className="text-[14px] sm:text-[16px] uppercase tracking-wider text-[#313131]">{label}</p>
+
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.35rem',
-          borderRadius: '999px',
-          padding: '0.5rem 1.25rem',
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '0.75rem',
-          fontWeight: 500,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          textDecoration: 'none',
-          background: hovered ? 'var(--c-pill-bg)' : 'var(--c-surface2)',
-          color: hovered ? 'var(--c-pill-fg)' : 'var(--c-primary)',
-          border: hovered ? '1px solid var(--c-pill-bg)' : '1px solid var(--c-border)',
-          boxShadow: hovered ? '0 4px 12px rgba(0,0,0,0.1)' : 'none',
-          transform: hovered ? 'translateY(-1px)' : 'translateY(0)',
-          transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-          cursor: 'pointer',
+        data-cursor-label={`${label} · ${buttonText}`}
+        onMouseEnter={() => {
+          if (canHover()) setHovered(true);
         }}
+        onMouseLeave={() => setHovered(false)}
+        className={`inline-flex items-center justify-center gap-2 min-h-[40px] rounded-[6px] px-4 py-2 text-[13px] font-medium uppercase tracking-wider no-underline border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2 ${hovered
+            ? 'bg-[#ff0000] text-white border-[#ff0000] -translate-y-0.5'
+            : 'bg-[#f7f7f7] text-[#313131] border-[#848484]/30'
+          }`}
       >
         <span>{buttonText}</span>
-        <motion.span
-          animate={{ x: hovered ? 2 : 0, y: hovered ? -2 : 0 }}
-          transition={{ duration: 0.2 }}
-          style={{ fontSize: '0.75rem' }}
-        >
-          ↗
-        </motion.span>
+        <span>↗</span>
       </a>
     </div>
   );

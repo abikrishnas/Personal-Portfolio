@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
-import ScrollReveal from '../components/ScrollReveal';
-import { ScrollAnimatedHeading } from '../components/AnimatedHeading';
+import { ScrollOpacityText } from '../components/PortfolioChrome';
 import { articles } from '../data/articles';
 import { useTheme } from '../context/ThemeContext';
 
@@ -16,102 +15,54 @@ export default function CaseStudy() {
 
   return (
     <PageTransition>
-      <div className="page-container">
-        {/* ── PAGE HEADER ── */}
-        <div className="hero-spacing" style={{ borderBottom: '1px solid var(--c-border)' }}>
-          <ScrollAnimatedHeading
-            text={['Case Studies']}
-            tag="h1"
-            style={{
-              fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(2.5rem, 7vw, 6rem)',
-              color: 'var(--c-primary)',
-              lineHeight: 1.05,
-              marginBottom: '1.75rem',
-            }}
-          />
-          <ScrollReveal delay={0.15}>
-            <p
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '1.0625rem',
-                color: 'var(--c-muted)',
-                maxWidth: '540px',
-                lineHeight: 1.7,
-                marginBottom: '2rem',
-              }}
+      <div
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[80px] pt-12 sm:pt-[136px] lg:pt-[204px]"
+        style={{ fontFamily: 'var(--font-satoshi)' }}
+      >
+        {/* ── HEADER ── */}
+        <section aria-label="Case studies overview">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-[9px] items-start"
+          >
+            <div className="flex h-[40px] items-center py-[6px]">
+              <p className="text-[14px] sm:text-[18px] lg:text-[20.912px] leading-normal text-[#313131] whitespace-pre">
+                {'ABIKRISHNA S  |  CASE STUDY'}
+              </p>
+            </div>
+
+            <h1
+              className="font-medium text-[#313131] text-[clamp(2.1rem,6.12vw,5.51rem)] leading-[1.15]"
+              style={{ fontFamily: 'var(--font-notch)' }}
             >
-              In-depth UX research, product design strategies, and end-to-end case studies.
-            </p>
-            <p
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.75rem',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: 'var(--c-muted)',
-              }}
-            >
-              {articles.length} Case Studies Featured
-            </p>
-          </ScrollReveal>
-        </div>
+              Product <span className="text-[#ff0000]">Case</span> Studies.
+            </h1>
+
+            <ScrollOpacityText
+              text="In-depth UX research, product design strategies, information architecture, and end-to-end problem solving."
+              className="mt-2 text-[16px] sm:text-[20px] lg:text-[25px] leading-[1.5] text-[#313131] max-w-[780px]"
+            />
+          </motion.div>
+        </section>
 
         {/* ── CASE STUDIES GRID ── */}
-        <div style={{ paddingBottom: '3.5rem', paddingTop: '2.5rem' }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-              gap: '1.75rem',
-            }}
-          >
+        <section aria-label="Case studies list" className="mt-10 sm:mt-14 md:mt-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {articles.map((item, i) => (
               <motion.div
                 key={`cs-${item.id}`}
-                initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+                className="h-full"
               >
                 <CaseStudyCard article={item} />
               </motion.div>
             ))}
           </div>
-        </div>
-
-        {/* ── BOTTOM CTA ── */}
-        <div style={{ borderTop: '1px solid var(--c-border)', padding: '3.5rem 1.25rem', textAlign: 'center' }}>
-          <ScrollReveal>
-            <h2
-              style={{
-                fontFamily: 'DM Serif Display, serif',
-                fontSize: 'clamp(2rem, 4vw, 3.5rem)',
-                color: 'var(--c-primary)',
-                marginBottom: '1.5rem',
-              }}
-            >
-              Have a project in mind?
-            </h2>
-            <Link
-              to="/contact"
-              style={{
-                display: 'inline-flex',
-                background: 'var(--c-pill-bg)',
-                color: 'var(--c-pill-fg)',
-                borderRadius: '999px',
-                padding: '0.875rem 2rem',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.8125rem',
-                fontWeight: 500,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-              }}
-            >
-              Get in Touch
-            </Link>
-          </ScrollReveal>
-        </div>
+        </section>
       </div>
     </PageTransition>
   );
@@ -119,112 +70,73 @@ export default function CaseStudy() {
 
 function CaseStudyCard({ article }) {
   const [hovered, setHovered] = useState(false);
+  const canHover = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
   const isComing = article.isComingSoon || article.slug === 'releasing-soon';
-  const targetLink = article.link || (article.id === 1 ? '/case-study/silvalet' : `/writing/${article.slug}`);
+  const targetLink =
+    article.link || (article.id === 1 ? '/case-study/silvalet' : `/writing/${article.slug}`);
+
+  const cardInner = (
+    <div
+      className={`rounded-[15px] border p-7 sm:p-8 h-full flex flex-col justify-between transition-all duration-300 bg-white ${hovered && !isComing
+          ? 'border-[#313131] -translate-y-1 shadow-[0_18px_40px_rgba(0,0,0,0.08)]'
+          : 'border-[#848484]/25'
+        }`}
+    >
+      <div>
+        <div className="flex justify-between items-center gap-3 mb-6">
+          <span className="text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-[4px] bg-white border border-[#848484]/25 text-[#313131]">
+            {article.category || 'UX Case Study'}
+          </span>
+          <span className="text-[13px] text-[#848484] flex items-center gap-2">
+            <img src="/images/home/dot-red.svg" alt="" className="w-[6px] h-[6px] shrink-0" />
+            <span>{article.readTime || 'UX Research'}</span>
+          </span>
+        </div>
+
+        <h2
+          className="font-medium text-[26px] md:text-[30px] text-[#313131] leading-snug mb-3"
+          style={{ fontFamily: 'var(--font-notch)' }}
+        >
+          {article.title}
+        </h2>
+
+        <p className="text-[16px] text-[#555555] leading-[1.65]">{article.excerpt}</p>
+      </div>
+
+      <div className="mt-8 pt-4 border-t border-[#848484]/20 flex items-center justify-between">
+        <span
+          className={`text-[15px] font-medium transition-colors ${isComing ? 'text-[#848484]' : hovered ? 'text-[#ff0000]' : 'text-[#313131]'
+            }`}
+        >
+          {isComing ? 'Releasing Soon' : 'Read Case Study'}
+        </span>
+        {!isComing && <span className="text-[15px] text-[#313131]">↗</span>}
+      </div>
+    </div>
+  );
+
+  if (isComing) {
+    return (
+      <div className="h-full cursor-default" data-cursor-label="Releasing Soon">
+        {cardInner}
+      </div>
+    );
+  }
 
   return (
     <Link
-      to={isComing ? '#' : targetLink}
+      to={targetLink}
       data-cursor="card"
-      style={{
-        display: 'block',
-        textDecoration: 'none',
-        height: '100%',
-        cursor: isComing ? 'default' : 'pointer',
+      data-cursor-label={`${article.title} ↗`}
+      className="block no-underline h-full rounded-[15px] focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+      onMouseEnter={() => {
+        if (canHover()) setHovered(true);
       }}
-      onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={(e) => {
-        if (isComing) e.preventDefault();
-      }}
     >
-      <div
-        className="theme-surface theme-border"
-        style={{
-          borderRadius: '8px',
-          overflow: 'hidden',
-          borderWidth: '1px',
-          borderStyle: 'solid',
-          padding: '2.25rem 2rem',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          transition: 'all 0.3s ease',
-          borderColor: hovered && !isComing ? 'var(--c-primary)' : 'var(--c-border)',
-          boxShadow: hovered && !isComing ? '0 16px 36px rgba(0,0,0,0.08)' : 'none',
-          transform: hovered && !isComing ? 'translateY(-4px)' : 'none',
-        }}
-      >
-        <div>
-          {/* Top Label */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-            <span
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.6875rem',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                fontWeight: 600,
-                color: 'var(--c-primary)',
-                background: 'rgba(150, 150, 150, 0.1)',
-                padding: '0.25rem 0.75rem',
-                borderRadius: '999px',
-                border: '1px solid var(--c-border)',
-              }}
-            >
-              {article.category || 'UX Case Study'}
-            </span>
-            <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)' }}>
-              {article.readTime || 'UX Research'}
-            </span>
-          </div>
-
-          {/* Project Name (Title) */}
-          <h3
-            style={{
-              fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(1.5rem, 2.2vw, 1.85rem)',
-              color: 'var(--c-primary)',
-              lineHeight: 1.25,
-              marginBottom: '1rem',
-              transition: 'color 0.2s ease',
-            }}
-          >
-            {article.title}
-          </h3>
-
-          {/* Sub Heading (Excerpt) */}
-          <p
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.9375rem',
-              color: 'var(--c-muted)',
-              lineHeight: 1.65,
-              fontWeight: 400,
-            }}
-          >
-            {article.excerpt}
-          </p>
-        </div>
-
-        {/* Read Case Study Action Link */}
-        <div style={{ marginTop: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              color: isComing ? 'var(--c-muted)' : (hovered ? 'var(--c-primary)' : 'var(--c-muted)'),
-              transition: 'color 0.2s ease',
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {isComing ? 'Releasing Soon' : 'Read Case Study →'}
-          </span>
-        </div>
-      </div>
+      {cardInner}
     </Link>
   );
 }

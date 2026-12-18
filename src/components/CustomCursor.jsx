@@ -1,151 +1,173 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
+
+function getCursorContext(target) {
+  if (!target || !(target instanceof Element)) {
+    return { label: '', accent: false, isInput: false };
+  }
+
+  if (target.closest('input, textarea, select')) {
+    return { label: '', accent: false, isInput: true };
+  }
+
+  const labeledEl = target.closest('[data-cursor-label]');
+  const explicitLabel = labeledEl?.getAttribute('data-cursor-label');
+  const isInteractive = !!target.closest(
+    'a, button, [role="button"], [data-cursor="card"], [data-cursor="view"]'
+  );
+
+  if (explicitLabel) {
+    return { label: explicitLabel, accent: isInteractive, isInput: false };
+  }
+
+  if (target.closest('[data-cursor="card"]')) {
+    return { label: 'View Project', accent: true, isInput: false };
+  }
+  if (target.closest('[data-cursor="view"]')) {
+    return { label: 'Inspect Poster', accent: true, isInput: false };
+  }
+  if (target.closest('a, button, [role="button"]')) {
+    return { label: 'Open ↗', accent: true, isInput: false };
+  }
+
+  return { label: '', accent: false, isInput: false };
+}
+
+const DESKTOP_CURSOR_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 
 export default function CustomCursor() {
-  const [isHoveringLink, setIsHoveringLink] = useState(false);
-  const [isHoveringCard, setIsHoveringCard] = useState(false);
-  const [isOverFooter, setIsOverFooter] = useState(false);
+  const [isDesktopPointer, setIsDesktopPointer] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia(DESKTOP_CURSOR_QUERY).matches : false
+  );
+  const [cursorCtx, setCursorCtx] = useState({
+    label: '',
+    accent: false,
+    isInput: false,
+  });
+  const [isPressed, setIsPressed] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const cursorRef = useRef(null);
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const springX = useSpring(mouseX, { stiffness: 120, damping: 20, mass: 0.5 });
-  const springY = useSpring(mouseY, { stiffness: 120, damping: 20, mass: 0.5 });
+  const springX = useSpring(mouseX, { stiffness: 750, damping: 42, mass: 0.22 });
+  const springY = useSpring(mouseY, { stiffness: 750, damping: 42, mass: 0.22 });
 
   useEffect(() => {
-    const isTouchDevice = window.matchMedia('(hover: none)').matches;
-    if (isTouchDevice) return;
-
-    const updateCursorState = (target) => {
-      if (!target) {
-        setIsHoveringCard(false);
-        setIsHoveringLink(false);
-        setIsOverFooter(false);
-        return;
+    const mq = window.matchMedia(DESKTOP_CURSOR_QUERY);
+    const update = () => {
+      setIsDesktopPointer(mq.matches);
+      if (!mq.matches) {
+        setIsVisible(false);
+        setIsPressed(false);
       }
-      const hasCard = target.closest('[data-cursor="card"]');
-      const hasLink = target.closest('a, button, [role="button"]');
-      const hasFooter = target.closest('footer');
+    };
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
-      setIsOverFooter(!!hasFooter);
+  useEffect(() => {
+    if (!isDesktopPointer) return;
 
-      if (hasCard) {
-        setIsHoveringCard(true);
-        setIsHoveringLink(false);
-      } else if (hasLink) {
-        setIsHoveringLink(true);
-        setIsHoveringCard(false);
-      } else {
-        setIsHoveringCard(false);
-        setIsHoveringLink(false);
-      }
+    const syncFromTarget = (target) => {
+      const next = getCursorContext(target);
+      setCursorCtx((prev) =>
+        prev.label === next.label &&
+        prev.accent === next.accent &&
+        prev.isInput === next.isInput
+          ? prev
+          : next
+      );
     };
 
     const moveCursor = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       if (!isVisible) setIsVisible(true);
-      updateCursorState(e.target);
+      syncFromTarget(e.target);
     };
 
-    const handleMouseOver = (e) => {
-      updateCursorState(e.target);
-    };
-
+    const handleMouseOver = (e) => syncFromTarget(e.target);
+    const handleMouseDown = () => setIsPressed(true);
+    const handleMouseUp = () => setIsPressed(false);
     const handleMouseLeaveDoc = () => {
       setIsVisible(false);
-      setIsHoveringCard(false);
-      setIsHoveringLink(false);
-      setIsOverFooter(false);
+      setIsPressed(false);
     };
 
     window.addEventListener('mousemove', moveCursor);
+    window.addEventListener('mousedown', handleMouseDown);
+    window.addEventListener('mouseup', handleMouseUp);
     document.addEventListener('mouseover', handleMouseOver);
     document.addEventListener('mouseleave', handleMouseLeaveDoc);
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
+      window.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseleave', handleMouseLeaveDoc);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, [mouseX, mouseY, isVisible, isDesktopPointer]);
 
-  const size = isHoveringCard ? 72 : isHoveringLink ? 64 : 40;
+  if (!isDesktopPointer) return null;
 
-  const isDarkArea = !isLight || isOverFooter;
-
-  // Invert cursor colors for light vs dark background
-  const borderColor  = isDarkArea ? 'rgba(240, 236, 228, 0.85)' : 'rgba(15, 14, 13, 0.85)';
-  const hoverBg      = isDarkArea ? 'rgba(240, 236, 228, 0.10)' : 'rgba(15, 14, 13, 0.08)';
-  const cardBg       = isDarkArea ? 'rgba(240, 236, 228, 0.12)' : 'rgba(15, 14, 13, 0.10)';
-  const labelColor   = isDarkArea ? '#f0ece4'                   : '#0f0e0d';
-
-  const bg = isHoveringCard ? cardBg : isHoveringLink ? hoverBg : 'transparent';
+  const showCursor = isVisible && !cursorCtx.isInput;
 
   return (
     <motion.div
-      ref={cursorRef}
-      className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:flex items-center justify-center"
+      aria-hidden="true"
+      className="fixed top-0 left-0 pointer-events-none z-[9999] hidden lg:block print:hidden"
       style={{
         x: springX,
         y: springY,
-        translateX: '-50%',
-        translateY: '-50%',
-        opacity: isVisible ? 1 : 0,
+        opacity: showCursor ? 1 : 0,
+        transformOrigin: 'top left',
       }}
-      animate={{ width: size, height: size, backgroundColor: bg }}
-      transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+      animate={{ scale: isPressed ? 0.92 : 1 }}
+      transition={{ duration: 0.1 }}
     >
-      <motion.div
-        style={{
-          width: '100%',
-          height: '100%',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'relative',
-        }}
-        animate={{ borderColor, borderWidth: '1px', borderStyle: 'solid' }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
+      {/* Figma pointer arrow anchored at top-left (0,0) */}
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="block drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)]"
       >
-        {/* Precise Central Dot */}
-        <div
-          style={{
-            position: 'absolute',
-            width: '4px',
-            height: '4px',
-            borderRadius: '50%',
-            backgroundColor: borderColor,
-            transition: 'background-color 0.3s ease',
-          }}
+        <path
+          d="M2.5 2L8.2 17.5L10.7 11.1L17.1 8.6L2.5 2Z"
+          fill="#181818"
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
         />
+      </svg>
 
-        {isHoveringCard && (
-          <motion.span
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.6 }}
-            style={{
-              fontSize: '0.625rem',
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 500,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: labelColor,
-              transition: 'color 0.3s ease',
-              zIndex: 2,
-            }}
-          >
-            View
-          </motion.span>
-        )}
-      </motion.div>
+      {/* Figma cursor-chat / area label pill (shown only on specific labeled/interactive targets) */}
+      {cursorCtx.label && (
+        <motion.div
+          layout
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 520, damping: 34 }}
+          style={{
+            backgroundColor: cursorCtx.accent ? '#ff0000' : '#313131',
+            borderRadius: '3px 18px 18px 18px',
+            boxShadow: cursorCtx.accent
+              ? '0 8px 22px rgba(255, 0, 0, 0.28)'
+              : '0 8px 22px rgba(0, 0, 0, 0.18)',
+            fontFamily: 'var(--font-satoshi)',
+          }}
+          className="ml-[14px] -mt-[3px] px-3.5 py-1.5 w-max max-w-[240px]"
+        >
+          <span className="block text-[12px] font-medium text-white leading-tight whitespace-nowrap truncate">
+            {cursorCtx.label}
+          </span>
+        </motion.div>
+      )}
     </motion.div>
   );
 }

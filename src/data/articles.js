@@ -8,7 +8,7 @@ export const articles = [
     dateISO: '2026-07-24',
     readTime: '10 min read',
     excerpt: 'Silvalet turns booking a caregiver for an aging parent into a five minute task and turns "is Dad okay?" into an answer you can see, not just hope for.',
-    image: '/images/whitespace_article.png',
+    image: '/images/opt/whitespace_article.webp',
     content: `
 <div class="case-study-meta">
   <p><strong>Role:</strong> UX Researcher & Product Designer &nbsp;•&nbsp; <strong>Timeline:</strong> 4 Weeks &nbsp;•&nbsp; <strong>Team:</strong> Solo Designer &nbsp;•&nbsp; <strong>Tools:</strong> Figma, ChatGPT, Gemini, Google Studio, Claude. &nbsp;•&nbsp; <strong>Platform:</strong> iOS / Android</p>
@@ -380,7 +380,7 @@ export const articles = [
     dateISO: '2026-12-31',
     readTime: 'Coming Soon',
     excerpt: 'A new comprehensive design case study is currently in progress and will be released soon. Stay tuned for updates!',
-    image: '/images/whitespace_article.png',
+    image: '/images/opt/whitespace_article.webp',
     isComingSoon: true,
     content: `
 <div style="text-align: center; padding: 5rem 1rem;">

@@ -1,4 +1,11 @@
 @import "tailwindcss";
+@custom-variant hover {
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 
 /* ─── Design Tokens — Dark (default) ─────────────────────────────── */
 :root {
@@ -15,21 +22,23 @@
 
 /* ─── Design Tokens — Light ───────────────────────────────────────── */
 :root[data-theme="light"] {
-  --c-bg:       #f0ece4;
-  --c-surface:  #e5e1d9;
-  --c-surface2: #dedad2;
-  --c-primary:  #0f0e0d;
-  --c-muted:    #66625d;
-  --c-border:   rgba(0, 0, 0, 0.09);
-  --c-overlay:  rgba(240, 236, 228, 0.5);
-  --c-pill-bg:  #0f0e0d;
-  --c-pill-fg:  #f0ece4;
+  --c-bg:       #ffffff;
+  --c-surface:  #f7f7f7;
+  --c-surface2: #f0f0f0;
+  --c-primary:  #313131;
+  --c-muted:    #848484;
+  --c-border:   rgba(49, 49, 49, 0.14);
+  --c-overlay:  rgba(255, 255, 255, 0.7);
+  --c-pill-bg:  #313131;
+  --c-pill-fg:  #ffffff;
 }
 
 /* ─── Tailwind custom theme ───────────────────────────────────────── */
 @theme {
   --font-display: 'DM Serif Display', serif;
   --font-sans: 'Inter', sans-serif;
+  --font-notch: 'Stack Sans Notch', 'Inter', sans-serif;
+  --font-satoshi: 'Satoshi', 'Inter', sans-serif;
 }
 
 /* ─── Base reset ──────────────────────────────────────────────────── */
@@ -69,17 +78,17 @@ body {
   transition: none !important;
 }
 
-/* Custom cursor — hide native on desktop */
-@media (hover: hover) and (pointer: fine) {
+/* Custom cursor — hide native only on desktop (>=1024px) with fine pointer */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   *, *:hover { cursor: none !important; }
   input, textarea, select, input:hover, textarea:hover, select:hover {
     cursor: auto !important;
   }
 }
 
-/* Mobile — show native cursor */
-@media (hover: none) {
-  body { cursor: auto !important; }
+/* Mobile & Tablet — always show native cursor */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  html, body, *, *:hover { cursor: auto !important; }
 }
 
 /* Selection */
@@ -110,10 +119,24 @@ body {
 
 .marquee-track:hover { animation-play-state: paused; }
 
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ─── Article prose ───────────────────────────────────────────────── */
 /* ─── Article prose ───────────────────────────────────────────────── */
 .prose-article h2 {
-  font-family: 'DM Serif Display', serif;
+  font-family: var(--font-notch);
   font-size: clamp(1.5rem, 3.5vw, 2.25rem);
   color: var(--c-primary);
   margin-top: 3rem;
@@ -123,7 +146,7 @@ body {
 }
 
 .prose-article h3 {
-  font-family: 'DM Serif Display', serif;
+  font-family: var(--font-notch);
   font-size: clamp(1.15rem, 2.5vw, 1.5rem);
   color: var(--c-primary);
   margin-top: 2rem;
@@ -132,10 +155,10 @@ body {
 }
 
 .prose-article p {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-satoshi);
   font-size: 1.0625rem;
   line-height: 1.85;
-  color: var(--c-muted);
+  color: #555555;
   margin-bottom: 1.5rem;
 }
 
@@ -146,10 +169,10 @@ body {
 }
 
 .prose-article li {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-satoshi);
   font-size: 1.0625rem;
   line-height: 1.8;
-  color: var(--c-muted);
+  color: #555555;
   margin-bottom: 0.5rem;
 }
 
@@ -318,11 +341,11 @@ body {
 .article-image-block figcaption,
 .article-video-block figcaption {
   padding: 0.85rem 1.25rem;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-satoshi);
   font-size: 0.8125rem;
   color: var(--c-muted);
   border-top: 1px solid var(--c-border);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--c-surface);
 }
 
 .color-swatch {
@@ -507,6 +530,23 @@ body {
     border-radius: 12px !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
+  }
+}
+
+/* ─── Print styles (CV PDF export) ─────────────────────────────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 11mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #313131 !important;
+    cursor: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }
 

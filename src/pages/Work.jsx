@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
-import ScrollReveal from '../components/ScrollReveal';
-import { ScrollAnimatedHeading } from '../components/AnimatedHeading';
+import { ScrollOpacityText } from '../components/PortfolioChrome';
+import { useCardParallax } from '../hooks/useCardParallax';
 import { projects } from '../data/projects';
 import { posters } from '../data/posters';
 import { useTheme } from '../context/ThemeContext';
 
-const FILTERS = ['All', 'User Interfaces', 'Graphic Arts'];
+const FILTERS = ['All', 'Products Design', 'Graphic Arts'];
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -19,36 +18,33 @@ export default function Work() {
     setTheme('light');
   }, [setTheme]);
 
-  const uiItems = projects.map(p => ({ ...p, itemType: 'User Interfaces' }));
-  const posterItems = posters.map(p => ({ ...p, itemType: 'Graphic Arts' }));
+  const uiItems = projects;
+  const posterItems = posters;
 
   const openLightbox = (posterObj) => {
-    const idx = posters.findIndex(p => p.id === posterObj.id);
+    const idx = posters.findIndex((p) => p.id === posterObj.id);
     if (idx !== -1) setLightboxPosterIndex(idx);
   };
 
-  const closeLightbox = () => {
-    setLightboxPosterIndex(null);
-  };
+  const closeLightbox = () => setLightboxPosterIndex(null);
 
   const nextPoster = (e) => {
     if (e) e.stopPropagation();
-    setLightboxPosterIndex(prev => (prev + 1) % posters.length);
+    setLightboxPosterIndex((prev) => (prev + 1) % posters.length);
   };
 
   const prevPoster = (e) => {
     if (e) e.stopPropagation();
-    setLightboxPosterIndex(prev => (prev - 1 + posters.length) % posters.length);
+    setLightboxPosterIndex((prev) => (prev - 1 + posters.length) % posters.length);
   };
 
-  // Keyboard navigation for Lightbox
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (lightboxPosterIndex === null) return;
       if (e.key === 'ArrowRight') {
-        setLightboxPosterIndex(prev => (prev + 1) % posters.length);
+        setLightboxPosterIndex((prev) => (prev + 1) % posters.length);
       } else if (e.key === 'ArrowLeft') {
-        setLightboxPosterIndex(prev => (prev - 1 + posters.length) % posters.length);
+        setLightboxPosterIndex((prev) => (prev - 1 + posters.length) % posters.length);
       } else if (e.key === 'Escape') {
         closeLightbox();
       }
@@ -59,146 +55,142 @@ export default function Work() {
 
   return (
     <PageTransition>
-      <div className="page-container">
-        {/* ── PAGE HEADER ── */}
-        <div className="hero-spacing" style={{ borderBottom: '1px solid var(--c-border)' }}>
-          <ScrollAnimatedHeading
-            text={['Works']}
-            tag="h1"
-            style={{
-              fontFamily: 'DM Serif Display, serif',
-              fontSize: 'clamp(2.5rem, 7vw, 6rem)',
-              color: 'var(--c-primary)',
-              lineHeight: 1.05,
-              marginBottom: '1.75rem',
-            }}
-          />
-          <ScrollReveal delay={0.15}>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.0625rem', color: 'var(--c-muted)', maxWidth: '540px', lineHeight: 1.7, marginBottom: '2rem' }}>
-              A combined showcase of user interfaces and graphic arts.
-            </p>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>
-              {uiItems.length + posterItems.length} Total Works Featured
-            </p>
-          </ScrollReveal>
-        </div>
+      <div
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[80px] pt-12 sm:pt-[136px] lg:pt-[204px]"
+        style={{ fontFamily: 'var(--font-satoshi)' }}
+      >
+        {/* ── HEADER ── */}
+        <section aria-label="Works overview">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-[9px] items-start"
+          >
+            <div className="flex h-[40px] items-center py-[6px]">
+              <p className="text-[14px] sm:text-[18px] lg:text-[20.912px] leading-normal text-[#313131] whitespace-pre">
+                {'ABIKRISHNA S  |  WORKS'}
+              </p>
+            </div>
 
-        {/* ── FILTER TABS ── */}
-        <ScrollReveal>
-          <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', paddingTop: '1.75rem', paddingBottom: '2.25rem' }}>
-            {FILTERS.map(f => (
-              <button
-                key={f}
-                onClick={() => setActiveFilter(f)}
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.06em',
-                  fontWeight: 500,
-                  padding: '0.6rem 1.25rem',
-                  borderRadius: '999px',
-                  border: '1px solid',
-                  borderColor: activeFilter === f ? 'var(--c-primary)' : 'var(--c-border)',
-                  background: activeFilter === f ? 'var(--c-primary)' : 'transparent',
-                  color: activeFilter === f ? 'var(--c-bg)' : 'var(--c-muted)',
-                  transition: 'all 0.25s ease',
-                  textTransform: 'uppercase',
-                  cursor: 'pointer',
-                }}
-              >
-                {f}
-              </button>
-            ))}
+            <h1
+              className="font-medium text-[#313131] text-[clamp(2.1rem,6.12vw,5.51rem)] leading-[1.15]"
+              style={{ fontFamily: 'var(--font-notch)' }}
+            >
+              Selected <span className="text-[#ff0000]">Works</span>.
+            </h1>
+
+            <ScrollOpacityText
+              text="A combined showcase of user interfaces, product systems, and graphic arts crafted for real-world products and events."
+              className="mt-2 text-[16px] sm:text-[20px] lg:text-[25px] leading-[1.5] text-[#313131] max-w-[780px]"
+            />
+          </motion.div>
+
+          {/* ── FILTER PILLS ── */}
+          <div className="mt-8 sm:mt-10 md:mt-14 flex flex-wrap gap-2 sm:gap-3" role="tablist" aria-label="Filter works">
+            {FILTERS.map((f) => {
+              const isActive = activeFilter === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  data-cursor-label={`Filter · ${f}`}
+                  onClick={() => setActiveFilter(f)}
+                  className={`px-3.5 py-2.5 sm:px-5 rounded-[6px] text-[12.5px] sm:text-[14px] md:text-[16px] font-medium uppercase tracking-wide border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2 ${
+                    isActive
+                      ? 'bg-[#ff0000] text-white border-[#ff0000]'
+                      : 'bg-white text-[#313131] border-[#848484]/35 hover:border-[#313131]'
+                  }`}
+                >
+                  {f}
+                </button>
+              );
+            })}
           </div>
-        </ScrollReveal>
+        </section>
 
-        {/* ── SECTIONS DISPLAY ── */}
-        <div style={{ paddingBottom: '3.5rem' }}>
-          
+        {/* ── SECTIONS ── */}
+        <div className="mt-10 sm:mt-12 md:mt-16 flex flex-col gap-12 sm:gap-16 md:gap-24">
+          {(activeFilter === 'All' || activeFilter === 'Products Design') && (
+            <section aria-labelledby="ui-works-heading">
+              <div className="flex items-baseline justify-between gap-4 pb-4 mb-6 sm:mb-8 border-b border-[#848484]/25">
+                <h2
+                  id="ui-works-heading"
+                  className="font-medium text-[26px] sm:text-[32px] md:text-[42px] leading-tight text-[#313131]"
+                  style={{ fontFamily: 'var(--font-notch)' }}
+                >
+                  Products <span className="text-[#ff0000]">Design</span>
+                </h2>
+                <span className="text-[12px] sm:text-[13px] md:text-[15px] text-[#848484] uppercase tracking-wider shrink-0">
+                  {uiItems.length} Projects
+                </span>
+              </div>
 
-
-          {/* 2. USER INTERFACES */}
-          {(activeFilter === 'All' || activeFilter === 'User Interfaces') && (
-            <div style={{ marginBottom: activeFilter === 'All' ? '3.5rem' : '0' }}>
-              {activeFilter === 'All' && (
-                <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
-                  <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
-                    User Interfaces
-                  </h2>
-                  <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    {uiItems.length} Projects
-                  </span>
-                </div>
-              )}
               <motion.div
                 layout
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                  gap: '1.75rem',
-                }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"
               >
                 <AnimatePresence mode="popLayout">
                   {uiItems.map((item, i) => (
                     <motion.div
                       key={`ui-${item.id}`}
                       layout
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.94 }}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
+                      className="h-full"
                     >
-                      <UserInterfaceCard project={item} />
+                      <UserInterfaceCard project={item} index={i} />
                     </motion.div>
                   ))}
                 </AnimatePresence>
               </motion.div>
-            </div>
+            </section>
           )}
 
-          {/* 3. GRAPHIC ARTS */}
           {(activeFilter === 'All' || activeFilter === 'Graphic Arts') && (
-            <div>
-              {activeFilter === 'All' && (
-                <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
-                  <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', color: 'var(--c-primary)' }}>
-                    Graphic Arts
-                  </h2>
-                  <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    {posterItems.length} Graphic Arts
-                  </span>
-                </div>
-              )}
+            <section aria-labelledby="graphic-works-heading">
+              <div className="flex items-baseline justify-between gap-4 pb-4 mb-6 sm:mb-8 border-b border-[#848484]/25">
+                <h2
+                  id="graphic-works-heading"
+                  className="font-medium text-[26px] sm:text-[32px] md:text-[42px] leading-tight text-[#313131]"
+                  style={{ fontFamily: 'var(--font-notch)' }}
+                >
+                  Graphic <span className="text-[#ff0000]">Arts</span>
+                </h2>
+                <span className="text-[12px] sm:text-[13px] md:text-[15px] text-[#848484] uppercase tracking-wider shrink-0">
+                  {posterItems.length} Artworks
+                </span>
+              </div>
+
               <motion.div
                 layout
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-                  gap: '1.75rem',
-                }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"
               >
                 <AnimatePresence mode="popLayout">
                   {posterItems.map((item, i) => (
                     <motion.div
                       key={`poster-${item.id}`}
                       layout
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.94 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: i * 0.03 }}
                     >
-                      <DesignPosterCard poster={item} onClick={() => openLightbox(item)} />
+                      <DesignPosterCard poster={item} index={i} onClick={() => openLightbox(item)} />
                     </motion.div>
                   ))}
                 </AnimatePresence>
               </motion.div>
-            </div>
+            </section>
           )}
-
         </div>
       </div>
 
-      {/* ── LIGHTBOX POPUP FOR DESIGNS ── */}
+      {/* ── LIGHTBOX POPUP ── */}
       <AnimatePresence>
         {lightboxPosterIndex !== null && (
           <PosterLightboxModal
@@ -209,280 +201,220 @@ export default function Work() {
           />
         )}
       </AnimatePresence>
-
-      {/* ── BOTTOM CTA ── */}
-      <div style={{ borderTop: '1px solid var(--c-border)', padding: '3.5rem 1.25rem', textAlign: 'center' }}>
-        <ScrollReveal>
-          <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
-            Let's build something together
-          </h2>
-          <Link
-            to="/contact"
-            style={{
-              display: 'inline-flex',
-              background: 'var(--c-pill-bg)',
-              color: 'var(--c-pill-fg)',
-              borderRadius: '999px',
-              padding: '0.875rem 2rem',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-            }}
-          >
-            Get a Quote
-          </Link>
-        </ScrollReveal>
-      </div>
     </PageTransition>
   );
 }
 
-
-
-{/* ── 2. USER INTERFACES CARD COMPONENT ── */}
-function UserInterfaceCard({ project }) {
+function UserInterfaceCard({ project, index = 0 }) {
   const [hovered, setHovered] = useState(false);
+  const {
+    cardRef,
+    enableParallax,
+    enableHover,
+    cardY,
+    mediaY,
+    rotateX,
+    rotateY,
+    mediaShiftX,
+    mediaShiftY,
+    handleMouseMove,
+    handleMouseLeave,
+  } = useCardParallax({ index, mediaRange: 18, tiltMax: 3.5, enableColumnStagger: true });
 
   const serviceTags = project.services
-    ? project.services.split(',').map(s => s.trim().replace(/\.$/, ''))
+    ? project.services.split(',').map((s) => s.trim().replace(/\.$/, ''))
     : [];
-  
+
   const involvementTags = [
     ...(project.Engagement ? [project.Engagement] : []),
     ...serviceTags,
   ].slice(0, 4);
 
+  const targetUrl = project.figmaUrl || project.externalUrl || '#';
+  const actionLabel = project.figmaUrl ? 'View Design' : 'Visit Site';
+
   return (
-    <Link
-      to={`/ui-ux/${project.slug}`}
+    <a
+      ref={cardRef}
+      href={targetUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       data-cursor="card"
-      style={{ display: 'block', textDecoration: 'none', height: '100%' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      data-cursor-label={`${project.title} ↗`}
+      className="block no-underline h-full rounded-[15px] focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+      onMouseEnter={enableHover ? () => setHovered(true) : undefined}
+      onMouseMove={enableParallax ? handleMouseMove : undefined}
+      onMouseLeave={
+        enableHover || enableParallax
+          ? () => {
+              setHovered(false);
+              handleMouseLeave();
+            }
+          : undefined
+      }
     >
-      <div
-        className="theme-surface theme-border"
-        style={{
-          borderRadius: '4px',
-          overflow: 'hidden',
-          borderWidth: '1px',
-          borderStyle: 'solid',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
-          boxShadow: hovered ? '0 12px 30px rgba(0,0,0,0.12)' : 'none',
-        }}
+      <motion.div
+        style={enableParallax ? { perspective: 1000, rotateX, rotateY, y: cardY } : undefined}
+        className={`h-full flex flex-col justify-between rounded-[15px] overflow-hidden border bg-white transition-colors duration-300 lg:will-change-transform ${
+          enableHover && hovered
+            ? 'border-[#313131] shadow-[0_18px_40px_rgba(0,0,0,0.08)]'
+            : 'border-[#848484]/25'
+        }`}
       >
-        {/* Thumbnail Image Area */}
-        <div style={{ position: 'relative', overflow: 'hidden', paddingBottom: '62%', width: '100%' }}>
-          <motion.img
-            src={project.image}
-            alt={project.title}
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            animate={{ scale: hovered ? 1.05 : 1 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              top: '0.75rem',
-              left: '0.75rem',
-              background: 'rgba(12, 12, 12, 0.65)',
-              backdropFilter: 'blur(8px)',
-              WebkitBackdropFilter: 'blur(8px)',
-              padding: '0.25rem 0.625rem',
-              borderRadius: '999px',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.625rem',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#f0ece4',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-            }}
+        <div className="relative overflow-hidden pb-[62%] w-full bg-white">
+          <motion.div
+            style={enableParallax ? { y: mediaY } : undefined}
+            className="absolute inset-0"
           >
-            User Interface
-          </div>
+            <motion.img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+              decoding="async"
+              style={enableParallax ? { x: mediaShiftX, y: mediaShiftY } : undefined}
+              className="w-full h-full object-cover block lg:will-change-transform"
+              animate={enableParallax ? { scale: hovered ? 1.13 : 1.09 } : { scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </motion.div>
+          <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-[4px] text-[11px] font-medium uppercase tracking-wider text-[#313131] border border-[#848484]/20 z-[2]">
+            UI / UX
+          </span>
         </div>
 
-        {/* Info & Involvement Tags */}
-        <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
+        <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between gap-4 sm:gap-5">
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem' }}>
-              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)', lineHeight: 1.2 }}>
-                {project.title}
-              </p>
-              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums' }}>
-                {project.year}
-              </span>
+            <div className="flex items-center gap-2.5 text-[12px] uppercase tracking-wide text-[#848484] mb-2">
+              <span>{project.category}</span>
+              <img src="/images/home/dot-red.svg" alt="" className="w-[6px] h-[6px] shrink-0" />
+              <span className="tabular-nums">{project.year}</span>
             </div>
-            
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', color: 'var(--c-muted)', marginBottom: '1rem', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+
+            <h3
+              className="font-medium text-[21px] sm:text-[24px] leading-snug text-[#313131] mb-2"
+              style={{ fontFamily: 'var(--font-notch)' }}
+            >
+              {project.title}
+            </h3>
+
+            <p className="text-[15px] text-[#555555] leading-relaxed line-clamp-2">
               {project.description}
             </p>
           </div>
 
-          {/* Involvement Tags */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', marginTop: '0.5rem' }}>
-            {involvementTags.map((tag, idx) => (
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap gap-1.5">
+              {involvementTags.map((tag, idx) => (
+                <span
+                  key={idx}
+                  className={`text-[11px] font-medium px-2.5 py-1 rounded-[4px] ${
+                    idx === 0
+                      ? 'bg-[#313131] text-white'
+                      : 'bg-white text-[#313131] border border-[#848484]/25'
+                  }`}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-3 border-t border-[#848484]/20 flex items-center justify-between">
               <span
-                key={idx}
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '0.6875rem',
-                  fontWeight: 500,
-                  padding: '0.25rem 0.625rem',
-                  borderRadius: '999px',
-                  background: idx === 0 ? 'var(--c-primary)' : 'rgba(150, 150, 150, 0.1)',
-                  color: idx === 0 ? 'var(--c-bg)' : 'var(--c-primary)',
-                  letterSpacing: '0.02em',
-                  border: idx === 0 ? 'none' : '1px solid var(--c-border)',
-                }}
+                className={`text-[14px] font-medium transition-colors ${
+                  enableHover && hovered ? 'text-[#ff0000]' : 'text-[#313131]'
+                }`}
               >
-                {tag}
+                {actionLabel}
               </span>
-            ))}
+              <span className="text-[14px] text-[#313131]">↗</span>
+            </div>
           </div>
         </div>
-      </div>
-    </Link>
+      </motion.div>
+    </a>
   );
 }
 
-{/* ── 3. DESIGNS (POSTER) CARD COMPONENT ── */}
-function DesignPosterCard({ poster, onClick }) {
+function DesignPosterCard({ poster, index = 0, onClick }) {
   const [hovered, setHovered] = useState(false);
+  const {
+    cardRef,
+    enableParallax,
+    enableHover,
+    cardY,
+    mediaY,
+    rotateX,
+    rotateY,
+    mediaShiftX,
+    mediaShiftY,
+    handleMouseMove,
+    handleMouseLeave,
+  } = useCardParallax({ index, mediaRange: 18, tiltMax: 3.5, enableColumnStagger: true });
 
   return (
-    <div
+    <button
+      ref={cardRef}
+      type="button"
       onClick={onClick}
       data-cursor="view"
-      style={{
-        display: 'block',
-        textDecoration: 'none',
-        cursor: 'pointer',
-        height: '100%',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      data-cursor-label={`${poster.title} · Inspect`}
+      className="block w-full text-left cursor-pointer bg-transparent border-0 p-0 rounded-[15px] focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+      onMouseEnter={enableHover ? () => setHovered(true) : undefined}
+      onMouseMove={enableParallax ? handleMouseMove : undefined}
+      onMouseLeave={
+        enableHover || enableParallax
+          ? () => {
+              setHovered(false);
+              handleMouseLeave();
+            }
+          : undefined
+      }
     >
-      <div
-        className="theme-surface theme-border"
-        style={{
-          borderRadius: '4px',
-          overflow: 'hidden',
-          borderWidth: '1px',
-          borderStyle: 'solid',
-          position: 'relative',
-          background: 'rgba(255, 255, 255, 0.02)',
-          boxShadow: hovered ? '0 16px 40px rgba(0,0,0,0.3)' : '0 4px 12px rgba(0,0,0,0.05)',
-          transition: 'box-shadow 0.35s ease, border-color 0.35s ease',
-        }}
+      <motion.div
+        style={enableParallax ? { perspective: 1000, rotateX, rotateY, y: cardY } : undefined}
+        className={`rounded-[15px] overflow-hidden border transition-colors duration-300 bg-white lg:will-change-transform ${
+          enableHover && hovered
+            ? 'border-[#313131] shadow-[0_18px_40px_rgba(0,0,0,0.1)]'
+            : 'border-[#848484]/25'
+        }`}
       >
-        <div style={{ position: 'relative', width: '100%', paddingBottom: '125%', overflow: 'hidden' }}>
-          <motion.img
-            src={poster.image}
-            alt={poster.title}
-            style={{
-              position: 'absolute',
-              top: 0, left: 0,
-              width: '100%', height: '100%',
-              objectFit: 'cover',
-              display: 'block',
-            }}
-            animate={{ scale: hovered ? 1.05 : 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          <div
-            style={{
-              position: 'absolute',
-              top: '0.75rem',
-              left: '0.75rem',
-              background: 'rgba(12, 12, 12, 0.65)',
-              backdropFilter: 'blur(8px)',
-              WebkitBackdropFilter: 'blur(8px)',
-              padding: '0.25rem 0.625rem',
-              borderRadius: '999px',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.625rem',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#f0ece4',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              zIndex: 2,
-            }}
-          >
-            Design
-          </div>
-
+        <div className="relative w-full pb-[125%] overflow-hidden">
           <motion.div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(to top, rgba(12,12,12,0.92) 0%, rgba(12,12,12,0.4) 60%, rgba(12,12,12,0) 100%)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-end',
-              padding: '1.5rem',
-              opacity: 0,
-              pointerEvents: 'none',
-            }}
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
+            style={enableParallax ? { y: mediaY } : undefined}
+            className="absolute inset-0"
           >
-            <motion.p
-              style={{
-                fontFamily: 'DM Serif Display, serif',
-                fontSize: '1.35rem',
-                color: '#f0ece4',
-                marginBottom: '0.25rem',
-              }}
-              animate={{ y: hovered ? 0 : 10 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {poster.title}
-            </motion.p>
-            <motion.div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.75rem',
-                color: 'rgba(240,236,228,0.7)',
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
-              }}
-              animate={{ y: hovered ? 0 : 15 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span style={{ background: 'rgba(255,255,255,0.15)', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
-                {poster.category}
-              </span>
-              <span>{poster.year}</span>
-            </motion.div>
+            <motion.img
+              src={poster.image}
+              alt={poster.title}
+              loading="lazy"
+              decoding="async"
+              style={enableParallax ? { x: mediaShiftX, y: mediaShiftY } : undefined}
+              className="w-full h-full object-cover block lg:will-change-transform"
+              animate={enableParallax ? { scale: hovered ? 1.13 : 1.09 } : { scale: 1 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            />
           </motion.div>
+          <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-[4px] text-[11px] font-medium uppercase tracking-wider text-[#313131] border border-[#848484]/20 z-[2]">
+            Poster
+          </span>
         </div>
-      </div>
-      
-      <div style={{ marginTop: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '0 2px' }}>
-        <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.0625rem', color: 'var(--c-primary)', fontWeight: 400 }}>
-          {poster.title}
-        </h3>
-        <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.04em' }}>
-          {poster.category} ({poster.year})
-        </span>
-      </div>
-    </div>
+
+        <div className="p-4 flex items-baseline justify-between gap-3 bg-white">
+          <h3
+            className="font-medium text-[18px] text-[#313131] leading-snug"
+            style={{ fontFamily: 'var(--font-notch)' }}
+          >
+            {poster.title}
+          </h3>
+          <span className="text-[12px] text-[#848484] shrink-0">
+            {poster.category} · {poster.year}
+          </span>
+        </div>
+      </motion.div>
+    </button>
   );
 }
 
-{/* ── 4. LIGHTBOX POPUP MODAL FOR POSTERS ── */}
 function PosterLightboxModal({ index, onClose, onNext, onPrev }) {
   const poster = posters[index];
 
@@ -491,245 +423,110 @@ function PosterLightboxModal({ index, onClose, onNext, onPrev }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25 }}
       onClick={onClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 100,
-        background: 'rgba(10, 10, 10, 0.96)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '2rem',
-      }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={poster.title}
+      className="fixed inset-0 z-[100] bg-[#141414]/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 overflow-y-auto"
+      style={{ fontFamily: 'var(--font-satoshi)' }}
     >
       <button
+        type="button"
         onClick={onClose}
         aria-label="Close modal"
-        style={{
-          position: 'absolute',
-          top: '2rem',
-          right: '2rem',
-          background: 'rgba(255, 255, 255, 0.05)',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
-          borderRadius: '50%',
-          width: '44px',
-          height: '44px',
-          color: '#f0ece4',
-          fontSize: '1.25rem',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          transition: 'all 0.2s',
-          zIndex: 110,
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
-          e.currentTarget.style.transform = 'scale(1.08)';
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-          e.currentTarget.style.transform = 'scale(1)';
-        }}
+        className="fixed top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-[6px] bg-white/10 hover:bg-[#ff0000] border border-white/20 text-white text-lg flex items-center justify-center cursor-pointer transition-colors z-[110]"
       >
         ✕
       </button>
 
       <button
+        type="button"
         onClick={onPrev}
         aria-label="Previous poster"
-        className="hidden md:flex"
-        style={{
-          position: 'absolute',
-          left: '2rem',
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          color: '#f0ece4',
-          width: '54px',
-          height: '54px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '1.25rem',
-          cursor: 'pointer',
-          transition: 'background 0.2s, transform 0.2s',
-          zIndex: 110,
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
-          e.currentTarget.style.transform = 'scale(1.05)';
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
-          e.currentTarget.style.transform = 'scale(1)';
-        }}
+        className="hidden md:flex absolute left-6 w-12 h-12 rounded-[6px] bg-white/10 hover:bg-[#ff0000] border border-white/20 text-white text-xl items-center justify-center cursor-pointer transition-colors z-[110]"
       >
         ←
       </button>
-      
+
       <button
+        type="button"
         onClick={onNext}
         aria-label="Next poster"
-        className="hidden md:flex"
-        style={{
-          position: 'absolute',
-          right: '2rem',
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          color: '#f0ece4',
-          width: '54px',
-          height: '54px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '1.25rem',
-          cursor: 'pointer',
-          transition: 'background 0.2s, transform 0.2s',
-          zIndex: 110,
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
-          e.currentTarget.style.transform = 'scale(1.05)';
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
-          e.currentTarget.style.transform = 'scale(1)';
-        }}
+        className="hidden md:flex absolute right-6 w-12 h-12 rounded-[6px] bg-white/10 hover:bg-[#ff0000] border border-white/20 text-white text-xl items-center justify-center cursor-pointer transition-colors z-[110]"
       >
         →
       </button>
 
       <div
-        onClick={e => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: '1050px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-[1050px] my-auto pt-12 md:pt-0 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8"
       >
         <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '2rem',
-            width: '100%',
-          }}
-          className="md:flex-row md:items-center md:justify-center"
+          onClick={onNext}
+          className="flex-1 flex justify-center items-center max-h-[55vh] sm:max-h-[68vh] md:max-h-[75vh] cursor-pointer"
         >
-          <div
-            onClick={onNext}
-            style={{
-              flex: '1 1 55%',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              maxHeight: '75vh',
-              cursor: 'pointer',
-            }}
-          >
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={poster.id}
-                src={poster.image}
-                alt={poster.title}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35 }}
-                style={{
-                  maxHeight: '70vh',
-                  maxWidth: '100%',
-                  aspectRatio: '4 / 5',
-                  objectFit: 'contain',
-                  borderRadius: '6px',
-                  boxShadow: '0 25px 80px rgba(0,0,0,0.85)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                }}
-              />
-            </AnimatePresence>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={poster.id}
+              src={poster.image}
+              alt={poster.title}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.3 }}
+              className="max-h-[52vh] sm:max-h-[65vh] md:max-h-[70vh] max-w-full aspect-[4/5] object-contain rounded-[10px] shadow-2xl border border-white/15"
+            />
+          </AnimatePresence>
+        </div>
 
-          <div
-            style={{
-              flex: '1 1 45%',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              color: '#f0ece4',
-              padding: '1rem',
-              maxWidth: '420px',
-            }}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={poster.id}
-                initial={{ opacity: 0, x: 15 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -15 }}
-                transition={{ duration: 0.3, delay: 0.05 }}
+        <div className="flex-1 flex flex-col justify-center text-white max-w-[420px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={poster.id}
+              initial={{ opacity: 0, x: 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.25 }}
+            >
+              <div className="flex items-center gap-3 mb-4 flex-wrap">
+                <span className="text-[12px] font-medium uppercase tracking-wider px-3 py-1 rounded-[4px] bg-[#ff0000] text-white">
+                  {poster.category}
+                </span>
+                <span className="text-[12px] font-medium uppercase tracking-wider px-3 py-1 rounded-[4px] bg-white/10 border border-white/20 text-white/80">
+                  {poster.year}
+                </span>
+              </div>
+
+              <h2
+                className="font-medium text-[clamp(2rem,3.5vw,3rem)] leading-tight mb-3 text-white"
+                style={{ fontFamily: 'var(--font-notch)' }}
               >
-                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-                  <span style={{
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '0.75rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    color: '#f0ece4',
-                    background: 'rgba(255, 255, 255, 0.12)',
-                    border: '1px solid rgba(255, 255, 255, 0.25)',
-                    padding: '0.35rem 0.85rem',
-                    borderRadius: '999px',
-                  }}>
-                    Style: {poster.category}
-                  </span>
-                  
-                  <span style={{
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '0.75rem',
-                    fontWeight: 500,
-                    letterSpacing: '0.06em',
-                    color: 'rgba(240, 236, 228, 0.7)',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    padding: '0.35rem 0.75rem',
-                    borderRadius: '999px',
-                  }}>
-                    Year: {poster.year}
-                  </span>
-                </div>
+                {poster.title}
+              </h2>
 
-                <h2 style={{
-                  fontFamily: 'DM Serif Display, serif',
-                  fontSize: 'clamp(2rem, 3.5vw, 3.25rem)',
-                  lineHeight: 1.15,
-                  marginBottom: '1rem',
-                }}>
-                  {poster.title}
-                </h2>
+              <p className="text-[15px] leading-relaxed text-white/70">
+                Graphic artwork showcased in 1080×1350 format.
+              </p>
 
-                <p style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '0.875rem',
-                  lineHeight: 1.6,
-                  color: 'rgba(240, 236, 228, 0.6)',
-                }}>
-                  Graphic artwork showcased in 1080×1350 format.
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              <div className="mt-6 flex md:hidden gap-3">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  className="px-4 py-2.5 min-h-[44px] rounded-[6px] bg-white/10 border border-white/20 text-white text-sm cursor-pointer"
+                >
+                  ← Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={onNext}
+                  className="px-4 py-2.5 min-h-[44px] rounded-[6px] bg-white/10 border border-white/20 text-white text-sm cursor-pointer"
+                >
+                  Next →
+                </button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </motion.div>

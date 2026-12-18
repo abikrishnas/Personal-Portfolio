@@ -1,86 +1,93 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useCardParallax } from '../hooks/useCardParallax';
 
 export default function ProjectCard({ project, index = 0 }) {
   const [hovered, setHovered] = useState(false);
+  const {
+    cardRef,
+    enableParallax,
+    enableHover,
+    cardY,
+    mediaY,
+    rotateX,
+    rotateY,
+    mediaShiftX,
+    mediaShiftY,
+    handleMouseMove,
+    handleMouseLeave,
+  } = useCardParallax({ index, mediaRange: 18, tiltMax: 3.5, enableColumnStagger: true });
+  const targetUrl = project.figmaUrl || project.externalUrl || '#';
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32 }}
+      ref={cardRef}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: index * 0.07 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }}
+      className="h-full"
     >
-      <Link
-        to={`/ui-ux/${project.slug}`}
+      <a
+        href={targetUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         data-cursor="card"
-        style={{ display: 'block', textDecoration: 'none' }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        data-cursor-label={`${project.title} ↗`}
+        className="block no-underline h-full rounded-[15px] focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
+        onMouseEnter={enableHover ? () => setHovered(true) : undefined}
+        onMouseMove={enableParallax ? handleMouseMove : undefined}
+        onMouseLeave={
+          enableHover || enableParallax
+            ? () => {
+                setHovered(false);
+                handleMouseLeave();
+              }
+            : undefined
+        }
       >
-        <div
-          className="theme-surface"
-          style={{
-            borderRadius: '2px',
-            overflow: 'hidden',
-            border: '1px solid var(--c-border)',
-            transition: 'border-color 0.45s ease',
-          }}
+        <motion.div
+          style={enableParallax ? { perspective: 1000, rotateX, rotateY, y: cardY } : undefined}
+          className={`h-full flex flex-col justify-between rounded-[15px] overflow-hidden border transition-colors duration-300 bg-white lg:will-change-transform ${
+            enableHover && hovered
+              ? 'border-[#313131] shadow-[0_16px_36px_rgba(0,0,0,0.08)]'
+              : 'border-[#848484]/25'
+          }`}
         >
-          {/* Image area */}
-          <div style={{ position: 'relative', overflow: 'hidden', height: '260px' }}>
-            <motion.img
-              src={project.image}
-              alt={project.title}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-              animate={{ scale: hovered ? 1.04 : 1 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            />
-            {/* Hover overlay */}
+          <div className="relative overflow-hidden h-[240px]">
             <motion.div
-              style={{
-                position: 'absolute',
-                top: 0, left: 0, width: '100%', height: '100%',
-                background: 'rgba(12,12,12,0.52)',
-                display: 'flex',
-                alignItems: 'flex-end',
-                padding: '1.5rem',
-              }}
-              animate={{ opacity: hovered ? 1 : 0 }}
-              transition={{ duration: 0.3 }}
+              style={enableParallax ? { y: mediaY } : undefined}
+              className="absolute inset-0"
             >
-              <div>
-                <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(240,236,228,0.65)', marginBottom: '0.35rem' }}>
-                  {project.category}
-                </p>
-                <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: '#f0ece4' }}>
-                  {project.title}
-                </p>
-              </div>
+              <motion.img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+                style={enableParallax ? { x: mediaShiftX, y: mediaShiftY } : undefined}
+                className="w-full h-full object-cover block lg:will-change-transform"
+                animate={enableParallax ? { scale: hovered ? 1.13 : 1.09 } : { scale: 1 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              />
             </motion.div>
           </div>
 
-          {/* Bottom strip */}
-          <motion.div
-            style={{ padding: '1.125rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-            animate={{ y: hovered ? -2 : 0 }}
-            transition={{ duration: 0.3 }}
-          >
+          <div className="p-5 flex items-center justify-between gap-4">
             <div>
-              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.0625rem', color: 'var(--c-primary)', marginBottom: '0.2rem', transition: 'color 0.45s ease' }}>
+              <p
+                className="text-[18px] font-medium text-[#313131] leading-snug"
+                style={{ fontFamily: 'var(--font-notch)' }}
+              >
                 {project.title}
               </p>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', letterSpacing: '0.04em', transition: 'color 0.45s ease' }}>
-                {project.category}
+              <p className="text-[13px] text-[#848484] mt-0.5 flex items-center gap-2">
+                <span>{project.category}</span>
               </p>
             </div>
-            <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums', transition: 'color 0.45s ease' }}>
-              {project.year}
-            </span>
-          </motion.div>
-        </div>
-      </Link>
+            <span className="text-[13px] text-[#848484] tabular-nums shrink-0">{project.year}</span>
+          </div>
+        </motion.div>
+      </a>
     </motion.div>
   );
 }

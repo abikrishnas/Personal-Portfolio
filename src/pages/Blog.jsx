@@ -14,93 +14,48 @@ export default function Blog() {
   return (
     <PageTransition>
       <div
-        className="page-container"
-        style={{
-          minHeight: '80vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
-          paddingTop: '5rem',
-          paddingBottom: '4rem',
-        }}
+        className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-[80px] min-h-[70vh] flex flex-col items-center justify-center text-center pt-[140px] pb-12"
+        style={{ fontFamily: 'var(--font-satoshi)' }}
       >
-        {/* Status Dot */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', marginBottom: '2rem' }}
+          transition={{ duration: 0.45 }}
+          className="inline-flex items-center gap-2.5 mb-6 px-3.5 py-1.5 rounded-[4px] bg-[#f7f7f7] border border-[#848484]/25"
         >
-          <span
-            style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: '#DC2626',
-              boxShadow: '0 0 12px rgba(220, 38, 38, 0.7)',
-              display: 'inline-block',
-            }}
-          />
-          <p
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.75rem',
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              color: 'var(--c-muted)',
-            }}
-          >
-            Blog
+          <img src="/images/home/dot-red.svg" alt="" className="w-[8px] h-[8px] shrink-0" />
+          <p className="text-[13px] tracking-widest uppercase text-[#313131] font-medium">
+            ABIKRISHNA S | BLOG
           </p>
         </motion.div>
 
-        {/* Big Bold Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.6 }}
-          style={{
-            fontFamily: 'DM Serif Display, serif',
-            fontSize: 'clamp(3rem, 8.5vw, 6.5rem)',
-            lineHeight: 1.05,
-            color: 'var(--c-primary)',
-            marginBottom: '2rem',
-            letterSpacing: '-0.02em',
-          }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          className="font-medium text-[clamp(3rem,8vw,6rem)] leading-[1.08] text-[#313131] mb-8"
+          style={{ fontFamily: 'var(--font-notch)' }}
         >
-          Coming Soon.
+          Coming <span className="text-[#ff0000]">Soon</span>.
         </motion.h1>
 
-        {/* Minimal Back Button */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          style={{ marginTop: '1rem' }}
+          transition={{ delay: 0.2, duration: 0.45 }}
         >
           <Link
             to="/works"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              background: 'var(--c-pill-bg)',
-              color: 'var(--c-pill-fg)',
-              borderRadius: '999px',
-              padding: '0.875rem 2rem',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              transition: 'opacity 0.2s',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+            className="inline-flex items-center justify-center gap-[10px] bg-[#ff0000] text-white px-[20px] py-[15px] rounded-[6px] text-[18px] md:text-[22px] leading-none no-underline hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2"
           >
-            Explore Works
+            <span>Explore Works</span>
+            <span className="inline-flex items-center justify-center w-[12px] h-[12px] -rotate-90 shrink-0">
+              <img
+                src="/images/home/arrow-up-right-white.svg"
+                alt=""
+                className="w-[12px] h-[12px]"
+              />
+            </span>
           </Link>
         </motion.div>
       </div>

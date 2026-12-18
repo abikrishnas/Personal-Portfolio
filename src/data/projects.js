@@ -71,7 +71,7 @@ export const projects = [
     services: 'UX Research, Design System, UI Design, Prototyping.',
     description: 'Designing a trustworthy booking experience for elderly home & hospital care — from research to a mobile app framework families can rely on.',
     challenge: "Care decisions are rarely made by one person. Families, especially working professionals and NRIs living abroad, struggle to find reliable elderly caregivers, coordinate urgent hospital support, and get real-time visibility once care begins. Booking friction is a symptom — trust is the real product to design for.",
-    image: '/images/Silvalet.png',
+    image: '/images/opt/Silvalet.webp',
     images: [
       '/images/Silvalet.png',
       '/images/Silvalet 1.png',
@@ -102,7 +102,7 @@ export const projects = [
     services: 'UX Research, Design System, UI Design, Prototyping.',
     description: 'A food delivery platform designed to help users discover restaurants, order food, and track deliveries seamlessly through a fast and intuitive experience.',
     challenge: 'Creating a smooth ordering journey while balancing the needs of customers, restaurants, and delivery partners. The platform needed to simplify discovery, ordering, tracking, and payment within a single experience.',
-    image: '/images/Delivery App.png',
+    image: '/images/opt/Delivery App.webp',
     images: [
       '/images/Delivery App.png',
       '/images/Mockup 10.png',

@@ -79,18 +79,6 @@ export default function SilvaletCaseStudy() {
     },
   ];
 
-  const primaryFlowSteps = [
-    { num: '01', title: 'Splash' },
-    { num: '02', title: 'Onboarding (3 screens)' },
-    { num: '03', title: 'Login / Signup' },
-    { num: '04', title: 'Home' },
-    { num: '05', title: 'Select & Detail Service' },
-    { num: '06', title: 'Date, Time & Address' },
-    { num: '07', title: 'Payment & Confirmation' },
-    { num: '08', title: 'Live Tracking' },
-    { num: '09', title: 'Post-Service' },
-  ];
-
   // Helper to format pasted Figma links into embed iframe URLs
   const getEmbedUrl = (url) => {
     if (!url) return '';
@@ -111,13 +99,13 @@ export default function SilvaletCaseStudy() {
 
   return (
     <PageTransition>
-      <article className="theme-bg theme-text" style={{ minHeight: '100vh', fontFamily: 'Inter, sans-serif' }}>
-        
+      <article className="theme-bg theme-text" style={{ minHeight: '100vh', fontFamily: 'var(--font-satoshi)' }}>
+
         {/* ── SECTION 00: HERO COVER PAGE ── */}
         <section
           style={{
             position: 'relative',
-            paddingTop: '6.5rem',
+            paddingTop: 'clamp(7.5rem, 14vw, 12.75rem)',
             paddingBottom: '5rem',
             borderBottom: '1px solid var(--c-border)',
             overflow: 'hidden',
@@ -145,8 +133,9 @@ export default function SilvaletCaseStudy() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15, duration: 0.6 }}
                   style={{
-                    fontFamily: 'DM Serif Display, serif',
-                    fontStyle: 'italic',
+                    fontFamily: 'var(--font-satoshi)',
+                    fontStyle: 'normal',
+                    fontWeight: 400,
                     fontSize: 'clamp(1.2rem, 2.5vw, 1.65rem)',
                     color: 'var(--c-muted)',
                     marginBottom: '0.5rem',
@@ -161,7 +150,7 @@ export default function SilvaletCaseStudy() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   style={{
-                    fontFamily: 'DM Serif Display, serif',
+                    fontFamily: 'var(--font-notch)',
                     fontSize: 'clamp(3.5rem, 8vw, 6.5rem)',
                     lineHeight: 1.02,
                     letterSpacing: '-0.02em',
@@ -178,7 +167,7 @@ export default function SilvaletCaseStudy() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35, duration: 0.7 }}
                   style={{
-                    fontFamily: 'Inter, sans-serif',
+                    fontFamily: 'var(--font-satoshi)',
                     fontSize: 'clamp(1.1rem, 2vw, 1.35rem)',
                     lineHeight: 1.6,
                     color: 'var(--c-muted)',
@@ -236,7 +225,7 @@ export default function SilvaletCaseStudy() {
             </motion.div>
 
             {/* Tagline Callout */}
-            <div style={{ marginTop: '2.5rem', fontStyle: 'italic', fontFamily: 'DM Serif Display, serif', fontSize: '1.15rem', color: 'var(--c-muted)' }}>
+            <div style={{ marginTop: '2.5rem', fontStyle: 'italic', fontFamily: 'var(--font-notch)', fontSize: '1.15rem', color: 'var(--c-muted)' }}>
               "Care you can rely on."
             </div>
           </div>
@@ -247,8 +236,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>01</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>01</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Product Understanding
               </h2>
             </div>
@@ -265,7 +254,7 @@ export default function SilvaletCaseStudy() {
             {/* Column 1: What Silvalet Offers */}
             <ScrollReveal delay={0.15}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem', height: '100%' }}>
-                <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
+                <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
                   What Silvalet offers
                 </h3>
                 <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', listStyle: 'none' }}>
@@ -289,7 +278,7 @@ export default function SilvaletCaseStudy() {
             <ScrollReveal delay={0.2}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
                 <div>
-                  <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
+                  <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
                     Core value proposition
                   </h3>
 
@@ -333,7 +322,7 @@ export default function SilvaletCaseStudy() {
               <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '1rem' }}>
                 DESIGN BRIEF
               </p>
-              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', color: 'var(--c-primary)', lineHeight: 1.5 }}>
+              <p style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', color: 'var(--c-primary)', lineHeight: 1.5 }}>
                 Design an app that makes booking elderly care effortless, earns trust and a felt sense of safety, and coordinates care in real time while quietly reducing the anxiety families carry when they can't be there themselves.
               </p>
             </div>
@@ -343,7 +332,7 @@ export default function SilvaletCaseStudy() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <ScrollReveal delay={0.3}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem' }}>
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)', marginBottom: '1.25rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.25rem', color: 'var(--c-primary)', marginBottom: '1.25rem' }}>
                   Primary goal
                 </h4>
                 <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', listStyle: 'none' }}>
@@ -358,7 +347,7 @@ export default function SilvaletCaseStudy() {
 
             <ScrollReveal delay={0.35}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem' }}>
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)', marginBottom: '1.25rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.25rem', color: 'var(--c-primary)', marginBottom: '1.25rem' }}>
                   Secondary goals
                 </h4>
                 <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', listStyle: 'none' }}>
@@ -382,8 +371,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>02</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>02</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Who We're Designing For
               </h2>
             </div>
@@ -424,7 +413,7 @@ export default function SilvaletCaseStudy() {
                   <span style={{ fontSize: '0.625rem', fontWeight: 700, letterSpacing: '0.15em', color: 'var(--c-muted)' }}>
                     {seg.tag}
                   </span>
-                  <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.2rem', color: 'var(--c-primary)', marginTop: '0.5rem', marginBottom: '0.75rem' }}>
+                  <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.2rem', color: 'var(--c-primary)', marginTop: '0.5rem', marginBottom: '0.75rem' }}>
                     {seg.title}
                   </h3>
                   <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)', lineHeight: 1.6 }}>{seg.desc}</p>
@@ -435,7 +424,7 @@ export default function SilvaletCaseStudy() {
 
           {/* Personas Header */}
           <ScrollReveal>
-            <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.75rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
+            <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.75rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
               User Personas Breakdown
             </h3>
           </ScrollReveal>
@@ -459,7 +448,7 @@ export default function SilvaletCaseStudy() {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                    <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.35rem', color: 'var(--c-primary)' }}>{p.name}</p>
+                    <p style={{ fontFamily: 'var(--font-notch)', fontSize: '1.35rem', color: 'var(--c-primary)' }}>{p.name}</p>
                     <span style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--c-muted)', border: '1px solid var(--c-border)', padding: '0.25rem 0.6rem', borderRadius: '4px' }}>
                       {p.badge}
                     </span>
@@ -486,7 +475,7 @@ export default function SilvaletCaseStudy() {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
                     <div>
-                      <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2.25rem', color: 'var(--c-primary)' }}>
+                      <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '2.25rem', color: 'var(--c-primary)' }}>
                         {personas[activePersona].name}
                       </h4>
                       <p style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--c-muted)', letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '0.35rem' }}>
@@ -495,58 +484,58 @@ export default function SilvaletCaseStudy() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {/* Goals */}
-                    <div className="theme-surface2 theme-border" style={{ padding: '1.5rem', borderRadius: '8px', borderTop: '3px solid #10B981' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', display: 'inline-block' }} />
-                        <p style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-primary)' }}>
-                          GOALS
-                        </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {/* Goals */}
+                      <div className="theme-surface2 theme-border" style={{ padding: '1.5rem', borderRadius: '8px', borderTop: '3px solid #10B981' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', display: 'inline-block' }} />
+                          <p style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-primary)' }}>
+                            GOALS
+                          </p>
+                        </div>
+                        <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                          {personas[activePersona].goals.map((g, i) => (
+                            <li key={i} style={{ fontSize: '1.05rem', color: 'var(--c-primary)', lineHeight: 1.55 }}>
+                              <span style={{ color: '#10B981', marginRight: '0.5rem', fontWeight: 'bold' }}>✓</span>{g}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        {personas[activePersona].goals.map((g, i) => (
-                          <li key={i} style={{ fontSize: '1.05rem', color: 'var(--c-primary)', lineHeight: 1.55 }}>
-                            <span style={{ color: '#10B981', marginRight: '0.5rem', fontWeight: 'bold' }}>✓</span>{g}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    {/* Pain Points */}
-                    <div className="theme-surface2 theme-border" style={{ padding: '1.5rem', borderRadius: '8px', borderTop: '3px solid #EF4444' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#EF4444', display: 'inline-block' }} />
-                        <p style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-primary)' }}>
-                          PAIN POINTS
-                        </p>
+                      {/* Pain Points */}
+                      <div className="theme-surface2 theme-border" style={{ padding: '1.5rem', borderRadius: '8px', borderTop: '3px solid #EF4444' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#EF4444', display: 'inline-block' }} />
+                          <p style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-primary)' }}>
+                            PAIN POINTS
+                          </p>
+                        </div>
+                        <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                          {personas[activePersona].painPoints.map((p, i) => (
+                            <li key={i} style={{ fontSize: '1.05rem', color: 'var(--c-primary)', lineHeight: 1.55 }}>
+                              <span style={{ color: '#EF4444', marginRight: '0.5rem', fontWeight: 'bold' }}>✕</span>{p}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        {personas[activePersona].painPoints.map((p, i) => (
-                          <li key={i} style={{ fontSize: '1.05rem', color: 'var(--c-primary)', lineHeight: 1.55 }}>
-                            <span style={{ color: '#EF4444', marginRight: '0.5rem', fontWeight: 'bold' }}>✕</span>{p}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    {/* Needs */}
-                    <div className="theme-surface2 theme-border" style={{ padding: '1.5rem', borderRadius: '8px', borderTop: '3px solid #3B82F6' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3B82F6', display: 'inline-block' }} />
-                        <p style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-primary)' }}>
-                          NEEDS
-                        </p>
+                      {/* Needs */}
+                      <div className="theme-surface2 theme-border" style={{ padding: '1.5rem', borderRadius: '8px', borderTop: '3px solid #3B82F6' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3B82F6', display: 'inline-block' }} />
+                          <p style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--c-primary)' }}>
+                            NEEDS
+                          </p>
+                        </div>
+                        <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                          {personas[activePersona].needs.map((n, i) => (
+                            <li key={i} style={{ fontSize: '1.05rem', color: 'var(--c-primary)', lineHeight: 1.55 }}>
+                              <span style={{ color: '#3B82F6', marginRight: '0.5rem', fontWeight: 'bold' }}>★</span>{n}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                        {personas[activePersona].needs.map((n, i) => (
-                          <li key={i} style={{ fontSize: '1.05rem', color: 'var(--c-primary)', lineHeight: 1.55 }}>
-                            <span style={{ color: '#3B82F6', marginRight: '0.5rem', fontWeight: 'bold' }}>★</span>{n}
-                          </li>
-                        ))}
-                      </ul>
                     </div>
-                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -558,8 +547,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>03</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>03</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Research Insights
               </h2>
             </div>
@@ -583,7 +572,7 @@ export default function SilvaletCaseStudy() {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--c-primary)' }} />
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)' }}>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.25rem', color: 'var(--c-primary)' }}>
                   Persona Spotlight: Cheryl Martin, Health Tourism · 45
                 </h4>
               </div>
@@ -598,7 +587,7 @@ export default function SilvaletCaseStudy() {
             {/* Bucket 1 */}
             <ScrollReveal delay={0.2}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem', height: '100%' }}>
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
                   Functional
                 </h4>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -618,7 +607,7 @@ export default function SilvaletCaseStudy() {
             {/* Bucket 2 */}
             <ScrollReveal delay={0.25}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem', height: '100%' }}>
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
                   Emotional
                 </h4>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -637,7 +626,7 @@ export default function SilvaletCaseStudy() {
             {/* Bucket 3 */}
             <ScrollReveal delay={0.3}>
               <div className="theme-surface theme-border" style={{ borderRadius: '8px', padding: '2rem', height: '100%' }}>
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.35rem', color: 'var(--c-primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.75rem' }}>
                   UX Gaps in Current Site
                 </h4>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -668,7 +657,7 @@ export default function SilvaletCaseStudy() {
               <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '1rem' }}>
                 THE INSIGHT
               </p>
-              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)', color: 'var(--c-primary)', lineHeight: 1.5 }}>
+              <p style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)', color: 'var(--c-primary)', lineHeight: 1.5 }}>
                 Every persona is really solving for the same feeling: <span style={{ fontStyle: 'italic' }}>"Is this person I can't see actually safe with my family?"</span> Booking friction is a symptom: trust is the real product to design for.
               </p>
             </div>
@@ -680,8 +669,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>04</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>04</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 From Research to Design Opportunities
               </h2>
             </div>
@@ -721,8 +710,8 @@ export default function SilvaletCaseStudy() {
                     }}
                   >
                     <div className="md:col-span-5 flex items-center gap-4">
-                      <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-muted)' }}>{item.num}</span>
-                      <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.15rem', color: 'var(--c-primary)' }}>{item.title}</span>
+                      <span style={{ fontFamily: 'var(--font-notch)', fontSize: '1.25rem', color: 'var(--c-muted)' }}>{item.num}</span>
+                      <span style={{ fontFamily: 'var(--font-notch)', fontSize: '1.15rem', color: 'var(--c-primary)' }}>{item.title}</span>
                     </div>
                     <div className="md:col-span-7" style={{ color: 'var(--c-muted)', fontSize: '0.9375rem', lineHeight: 1.6 }}>
                       {item.desc}
@@ -760,8 +749,8 @@ export default function SilvaletCaseStudy() {
                     }}
                   >
                     <div className="md:col-span-5 flex items-center gap-4">
-                      <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-muted)' }}>{item.num}</span>
-                      <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.15rem', color: 'var(--c-primary)' }}>{item.title}</span>
+                      <span style={{ fontFamily: 'var(--font-notch)', fontSize: '1.25rem', color: 'var(--c-muted)' }}>{item.num}</span>
+                      <span style={{ fontFamily: 'var(--font-notch)', fontSize: '1.15rem', color: 'var(--c-primary)' }}>{item.title}</span>
                     </div>
                     <div className="md:col-span-7" style={{ color: 'var(--c-muted)', fontSize: '0.9375rem', lineHeight: 1.6 }}>
                       {item.desc}
@@ -778,8 +767,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>05</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>05</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Design Principles
               </h2>
             </div>
@@ -835,7 +824,7 @@ export default function SilvaletCaseStudy() {
                       position: 'absolute',
                       top: '0.5rem',
                       right: '1.25rem',
-                      fontFamily: 'DM Serif Display, serif',
+                      fontFamily: 'var(--font-notch)',
                       fontSize: '4.5rem',
                       color: 'var(--c-border)',
                       lineHeight: 1,
@@ -846,10 +835,10 @@ export default function SilvaletCaseStudy() {
                   </span>
 
                   <div style={{ position: 'relative', zIndex: 1 }}>
-                    <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.5rem', color: 'var(--c-muted)', display: 'block', marginBottom: '0.25rem' }}>
+                    <span style={{ fontFamily: 'var(--font-notch)', fontSize: '1.5rem', color: 'var(--c-muted)', display: 'block', marginBottom: '0.25rem' }}>
                       {p.num}
                     </span>
-                    <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.75rem', color: 'var(--c-primary)', marginBottom: '0.75rem' }}>
+                    <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.75rem', color: 'var(--c-primary)', marginBottom: '0.75rem' }}>
                       {p.title}
                     </h3>
                     <p style={{ fontSize: '0.95rem', color: 'var(--c-muted)', lineHeight: 1.7, marginBottom: '1.5rem' }}>
@@ -886,8 +875,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>06</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>06</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Information Architecture
               </h2>
             </div>
@@ -926,7 +915,7 @@ export default function SilvaletCaseStudy() {
           </ScrollReveal>
 
           <ScrollReveal>
-            <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.5rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
+            <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.5rem', color: 'var(--c-primary)', marginBottom: '1.5rem' }}>
               Screen Map by Cluster
             </h3>
           </ScrollReveal>
@@ -980,7 +969,7 @@ export default function SilvaletCaseStudy() {
                 >
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                      <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.25rem', color: 'var(--c-primary)' }}>
+                      <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.25rem', color: 'var(--c-primary)' }}>
                         {c.title}
                       </h4>
                       <span style={{ fontSize: '0.625rem', fontWeight: 600, color: 'var(--c-muted)', border: '1px solid var(--c-border)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>
@@ -1000,8 +989,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>07</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>07</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Prototype
               </h2>
             </div>
@@ -1148,6 +1137,7 @@ export default function SilvaletCaseStudy() {
                 >
                   {customPrototypeUrl ? (
                     <iframe
+                      loading="lazy"
                       style={{ width: '100%', height: '100%', border: 'none', background: '#0d0d0d' }}
                       src={customPrototypeUrl}
                       allowFullScreen
@@ -1170,8 +1160,8 @@ export default function SilvaletCaseStudy() {
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
-              <span style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-muted)' }}>08</span>
-              <h2 style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
+              <span style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: '#ff0000' }}>08</span>
+              <h2 style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-primary)' }}>
                 Emergency Flow & Next Steps
               </h2>
             </div>
@@ -1191,7 +1181,7 @@ export default function SilvaletCaseStudy() {
                 <span style={{ background: 'var(--c-primary)', color: 'var(--c-bg)', fontSize: '0.6875rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '4px', textTransform: 'uppercase' }}>
                   FUTURE SCOPE
                 </span>
-                <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.5rem', color: 'var(--c-primary)' }}>
+                <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.5rem', color: 'var(--c-primary)' }}>
                   Emergency Flow
                 </h3>
               </div>
@@ -1213,7 +1203,7 @@ export default function SilvaletCaseStudy() {
                 textAlign: 'center',
               }}
             >
-              <p style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(1.35rem, 3vw, 2.2rem)', color: 'var(--c-primary)', lineHeight: 1.4, maxWidth: '900px', margin: '0 auto 1.5rem auto' }}>
+              <p style={{ fontFamily: 'var(--font-notch)', fontSize: 'clamp(1.35rem, 3vw, 2.2rem)', color: 'var(--c-primary)', lineHeight: 1.4, maxWidth: '900px', margin: '0 auto 1.5rem auto' }}>
                 Silvalet's real product isn't the booking flow: it's the confidence that someone you trust is with the person you love. Every screen decision traced back to that.
               </p>
               <p style={{ fontSize: '0.8125rem', fontWeight: 600, letterSpacing: '0.18em', color: 'var(--c-muted)', textTransform: 'uppercase' }}>
@@ -1227,17 +1217,19 @@ export default function SilvaletCaseStudy() {
         {/* ── VISUAL MOCKUP GALLERY & FIGMA CTA ── */}
         <section className="px-5 md:px-12 section-spacing" style={{ maxWidth: '1240px', margin: '0 auto', borderTop: '1px solid var(--c-border)' }}>
           <ScrollReveal>
-            <h3 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '2rem', color: 'var(--c-primary)', marginBottom: '2rem' }}>
+            <h3 style={{ fontFamily: 'var(--font-notch)', fontSize: '2rem', color: 'var(--c-primary)', marginBottom: '2rem' }}>
               Visual Interface Gallery
             </h3>
           </ScrollReveal>
 
           <div className="flex flex-col gap-12 mb-16">
-            {['/images/Silvalet 1.png', '/images/Silvalet 2.png'].map((img, i) => (
+            {['/images/opt/Silvalet 1.webp', '/images/opt/Silvalet 2.webp'].map((img, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className="theme-surface theme-border" style={{ borderRadius: '8px', overflow: 'hidden' }}>
                   <img
                     src={img}
+                    loading="lazy"
+                    decoding="async"
                     alt={`Silvalet UI Design Showcase ${i + 1}`}
                     style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
                   />
@@ -1261,7 +1253,7 @@ export default function SilvaletCaseStudy() {
                   color: 'var(--c-pill-fg)',
                   borderRadius: '999px',
                   padding: '1rem 2.25rem',
-                  fontFamily: 'Inter, sans-serif',
+                  fontFamily: 'var(--font-satoshi)',
                   fontSize: '0.85rem',
                   fontWeight: 600,
                   letterSpacing: '0.06em',
@@ -1292,11 +1284,11 @@ export default function SilvaletCaseStudy() {
           <p style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--c-muted)', marginBottom: '2.5rem' }}>
             Next Projects
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {nextProjects.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i} />
-            ))}
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {nextProjects.map((p, i) => (
+                <ProjectCard key={p.id} project={p} index={i} />
+              ))}
+            </div>
         </section>
       </article>
     </PageTransition>
@@ -1319,7 +1311,7 @@ function ScreenPrototype({ stepIndex, onStepChange }) {
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        fontFamily: 'Inter, sans-serif',
+        fontFamily: 'var(--font-satoshi)',
         color: '#f0ece4',
         userSelect: 'none',
       }}
@@ -1378,13 +1370,13 @@ function ScreenPrototype({ stepIndex, onStepChange }) {
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '1rem' }}>
                 <div style={{ width: '60px', height: '60px', borderRadius: '18px', background: 'linear-gradient(135deg, #1f4f42 0%, #0d2922 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', border: '1px solid rgba(255,255,255,0.15)' }}>
                   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7bbca7" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9s-9 4.03-9 9a9 9 0 0 0 9 9z"/>
-                    <path d="M12 7v5l3 3"/>
+                    <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9s-9 4.03-9 9a9 9 0 0 0 9 9z" />
+                    <path d="M12 7v5l3 3" />
                   </svg>
                 </div>
-                <h4 style={{ fontFamily: 'DM Serif Display, serif', fontSize: '1.75rem', color: '#f0ece4', marginBottom: '0.2rem' }}>Silvalet</h4>
+                <h4 style={{ fontFamily: 'var(--font-notch)', fontSize: '1.75rem', color: '#f0ece4', marginBottom: '0.2rem' }}>Silvalet</h4>
                 <p style={{ fontSize: '0.7rem', color: '#a09c95', fontStyle: 'italic', marginBottom: '2.5rem' }}>"Care you can rely on."</p>
-                
+
                 <div style={{ width: '28px', height: '28px', borderRadius: '50%', border: '2px solid rgba(255,255,255,0.15)', borderTopColor: '#7bbca7', animation: 'spin 1s linear infinite' }} />
               </div>
             )}

@@ -1,97 +1,101 @@
+import { useEffect } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
 import ScrollReveal from '../components/ScrollReveal';
 import { getArticleBySlug, getNextArticle } from '../data/articles';
+import { useTheme } from '../context/ThemeContext';
 
 export default function ArticleDetail() {
   const { slug } = useParams();
   const article = getArticleBySlug(slug);
+  const { setTheme } = useTheme();
 
-  if (!article) return <Navigate to="/writing" replace />;
+  useEffect(() => {
+    setTheme('light');
+  }, [slug, setTheme]);
+
+  if (!article) return <Navigate to="/case-study" replace />;
 
   const next = getNextArticle(slug);
 
   return (
     <PageTransition>
-      {/* ── HERO header ── */}
-      <div style={{ padding: '10rem 10vw 3rem' }}>
-        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          {/* Title */}
-          <div style={{ marginBottom: '2rem' }}>
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-              style={{ fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#f0ece4', lineHeight: 1.15 }}
+      <div
+        className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-[80px] pt-[128px] md:pt-[204px]"
+        style={{ fontFamily: 'var(--font-satoshi)' }}
+      >
+        <div className="max-w-[960px] mx-auto">
+          <div className="mb-6">
+            <Link
+              to="/case-study"
+              className="inline-flex items-center gap-2 text-[14px] uppercase tracking-wider text-[#848484] hover:text-[#ff0000] transition-colors no-underline"
             >
-              {article.title}
-            </motion.h1>
+              <span>←</span>
+              <span>Back to Case Studies</span>
+            </Link>
           </div>
 
-          {/* Meta */}
+          <motion.h1
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="font-medium text-[clamp(2rem,5vw,3.75rem)] leading-[1.15] text-[#313131] mb-6"
+            style={{ fontFamily: 'var(--font-notch)' }}
+          >
+            {article.title}
+          </motion.h1>
+
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.4 }}
-            style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}
+            transition={{ delay: 0.15, duration: 0.4 }}
+            className="flex flex-wrap items-center gap-4 text-[14px] text-[#848484] pb-8 border-b border-[#848484]/25"
           >
-            {[article.date, article.category, article.readTime].map((m, i) => (
-              <p key={i} style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem', color: '#8a8680', letterSpacing: '0.04em' }}>{m}</p>
-            ))}
+            <span className="px-3 py-1 rounded-[4px] bg-[#f7f7f7] border border-[#848484]/25 text-[#313131] font-medium uppercase text-[12px]">
+              {article.category}
+            </span>
+            <img src="/images/home/dot-red.svg" alt="" className="w-[6px] h-[6px] shrink-0" />
+            <span>{article.date}</span>
+            <img src="/images/home/dot-red.svg" alt="" className="w-[6px] h-[6px] shrink-0" />
+            <span>{article.readTime}</span>
           </motion.div>
-        </div>
-      </div>
 
-      {/* ── FEATURED IMAGE ── */}
-      {article.image && (
-        <ScrollReveal>
-          <div style={{ padding: '1rem 10vw 3rem' }}>
-            <div style={{ maxWidth: '960px', margin: '0 auto', borderRadius: '6px', overflow: 'hidden' }}>
-              <img
-                src={article.image}
-                alt={article.title}
-                style={{ width: '100%', height: 'auto', maxHeight: '550px', objectFit: 'cover', display: 'block' }}
-              />
-            </div>
-          </div>
-        </ScrollReveal>
-      )}
+          {article.image && (
+            <ScrollReveal>
+              <div className="my-10 rounded-[15px] overflow-hidden border border-[#848484]/25 bg-[#f7f7f7]">
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full max-h-[540px] object-cover block"
+                />
+              </div>
+            </ScrollReveal>
+          )}
 
-      {/* ── BODY ── */}
-      <div style={{ padding: '0 10vw 5rem' }}>
-        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          <ScrollReveal delay={0.1}>
+          <ScrollReveal delay={0.08}>
             <article
-              className="prose-article"
+              className="prose-article mt-8"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
           </ScrollReveal>
-        </div>
-      </div>
 
-      {/* ── NEXT ARTICLE ── */}
-      <div style={{ borderTop: '1px solid rgba(240,236,228,0.08)', padding: '3rem 2.5rem', maxWidth: '860px', margin: '0 auto' }}>
-        <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a8680', marginBottom: '1rem' }}>
-          Next Article
-        </p>
-        <Link
-          to={`/writing/${next.slug}`}
-          style={{
-            fontFamily: 'DM Serif Display, serif',
-            fontSize: 'clamp(1.25rem, 2.5vw, 1.875rem)',
-            color: '#f0ece4',
-            textDecoration: 'none',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            transition: 'gap 0.2s',
-          }}
-          onMouseEnter={e => e.currentTarget.style.gap = '1.25rem'}
-          onMouseLeave={e => e.currentTarget.style.gap = '0.75rem'}
-        >
-          {next.title} →
-        </Link>
+          {next && (
+            <div className="mt-16 pt-10 border-t border-[#848484]/25">
+              <p className="font-bold text-[12px] tracking-wider uppercase text-[#848484] mb-3">
+                NEXT CASE STUDY
+              </p>
+              <Link
+                to={`/writing/${next.slug}`}
+                className="inline-flex items-center gap-3 text-[clamp(1.5rem,3vw,2.25rem)] font-medium text-[#313131] hover:text-[#ff0000] transition-colors no-underline"
+                style={{ fontFamily: 'var(--font-notch)' }}
+              >
+                <span>{next.title}</span>
+                <span>↗</span>
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
     </PageTransition>
   );
