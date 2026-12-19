@@ -122,14 +122,10 @@ export default function Contact() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-[9px] items-start"
           >
-            <div className="flex flex-wrap items-center gap-4 py-[6px]">
+            <div className="flex h-[40px] items-center py-[6px]">
               <p className="text-[14px] sm:text-[18px] lg:text-[20.912px] leading-normal text-[#313131] whitespace-pre">
                 {'ABIKRISHNA S  |  CONTACT'}
               </p>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#f7f7f7] border border-[#848484]/25 text-[12px] sm:text-[13px] text-[#313131]">
-                <span className="status-dot w-[7px] h-[7px] rounded-full bg-[#22c55e] inline-block shrink-0" />
-                Currently available for new projects
-              </span>
             </div>
 
             <h1

@@ -55,7 +55,7 @@ export function PortfolioNav() {
     <header className="fixed bottom-4 top-auto sm:bottom-auto sm:top-5 lg:top-[41px] left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none print:hidden">
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto bg-white border border-[#ff0000] rounded-[10px] w-full max-w-[464px] sm:w-[464px] h-[48px] px-2 sm:px-[16px] flex items-center justify-between gap-0.5 sm:gap-1 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+        className="pointer-events-auto bg-white border border-[#ff0000] rounded-[10px] w-fit max-w-full sm:w-[464px] h-[48px] px-2 sm:px-[16px] flex items-center justify-center sm:justify-between gap-[3px] sm:gap-1 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
         style={{ fontFamily: 'var(--font-satoshi)' }}
       >
         {NAV_ITEMS.map((item) => {
@@ -66,7 +66,7 @@ export function PortfolioNav() {
               ? 'bg-[#ff0000] text-white rounded-[4px] px-1.5 py-1.5 sm:px-2.5 sm:py-1.5'
               : 'text-[#313131] hover:text-[#ff0000] rounded-[4px] px-1.5 py-1.5 sm:px-2.5 sm:py-1.5 transition-colors duration-200';
           const textClasses =
-            'inline-flex items-center font-medium text-[10.5px] sm:text-[13.5px] leading-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2';
+            'inline-flex items-center font-medium text-[11.5px] min-[390px]:text-[12.5px] sm:text-[13.5px] leading-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#ff0000] focus-visible:outline-offset-2';
 
           if (item.href) {
             return (
